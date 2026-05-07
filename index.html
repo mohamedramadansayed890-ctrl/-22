@@ -22,6 +22,7 @@
     --wrong: #dc2626;
     --wrong-bg: #2e0505;
     --blue: #2563eb;
+    --blue-bg: #0f172a;
     --glow: 0 0 30px rgba(201, 168, 76, 0.15);
   }
 
@@ -35,6 +36,7 @@
     overflow-x: hidden;
   }
 
+  /* Decorative background */
   body::before {
     content: '';
     position: fixed;
@@ -46,373 +48,1106 @@
     z-index: 0;
   }
 
-  .container { max-width: 900px; margin: 0 auto; padding: 20px; position: relative; z-index: 1; }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+  }
 
-  header { text-align: center; padding: 50px 20px 30px; border-bottom: 1px solid var(--border); margin-bottom: 40px; position: relative; }
-  header::after { content: ''; position: absolute; bottom: -1px; left: 50%; transform: translateX(-50%); width: 100px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 50px 20px 30px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+    position: relative;
+  }
 
-  .badge { display: inline-block; padding: 4px 16px; border: 1px solid var(--gold-dark); border-radius: 20px; color: var(--gold); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; background: rgba(201,168,76,0.05); }
-  h1 { font-family: 'Amiri', serif; font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 700; color: var(--gold-light); line-height: 1.3; margin-bottom: 10px; text-shadow: 0 0 40px rgba(201,168,76,0.3); }
-  .subtitle { color: var(--text-muted); font-size: 14px; }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
 
-  .stats-bar { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px; }
-  .stat-chip { background: var(--card); border: 1px solid var(--border); border-radius: 30px; padding: 8px 20px; display: flex; align-items: center; gap: 8px; font-size: 14px; }
-  .stat-chip .num { font-weight: 700; font-size: 18px; color: var(--gold); }
-  .stat-chip .label { color: var(--text-muted); font-size: 12px; }
+  .badge {
+    display: inline-block;
+    padding: 4px 16px;
+    border: 1px solid var(--gold-dark);
+    border-radius: 20px;
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    background: rgba(201,168,76,0.05);
+  }
 
-  .progress-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
-  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold-dark), var(--gold)); border-radius: 3px; transition: width 0.4s ease; width: 0%; }
-  .progress-text { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-bottom: 30px; }
+  h1 {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1.3;
+    margin-bottom: 10px;
+    text-shadow: 0 0 40px rgba(201,168,76,0.3);
+  }
 
-  .topic-selector { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 30px; }
-  .topic-btn { padding: 7px 16px; border-radius: 20px; border: 1px solid var(--border); background: var(--card); color: var(--text-muted); cursor: pointer; font-size: 12px; transition: all 0.2s; }
-  .topic-btn.active, .topic-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.07); }
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+  }
 
-  .question-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px; margin-bottom: 20px; box-shadow: var(--glow); display: none; animation: slideIn 0.3s ease; }
-  @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  /* STATS BAR */
+  .stats-bar {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
 
-  .q-topic { display: inline-block; background: rgba(37,99,235,0.1); border: 1px solid rgba(37,99,235,0.3); color: #60a5fa; font-size: 11px; padding: 3px 10px; border-radius: 10px; margin-bottom: 14px; }
-  .q-text { font-size: 1.1rem; line-height: 1.8; font-weight: 600; color: var(--text); margin-bottom: 28px; }
+  .stat-chip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+  }
 
-  .answer-btns { display: flex; gap: 16px; margin-bottom: 20px; }
-  .btn-answer { flex: 1; padding: 16px; border-radius: 12px; border: 2px solid var(--border); background: var(--surface); cursor: pointer; font-size: 1.1rem; font-weight: 700; color: var(--text); transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 10px; }
-  .btn-answer:hover:not(:disabled) { border-color: var(--gold); background: rgba(201,168,76,0.05); transform: translateY(-2px); }
-  .btn-answer.correct { border-color: var(--correct); background: var(--correct-bg); color: #86efac; }
-  .btn-answer.wrong { border-color: var(--wrong); background: var(--wrong-bg); color: #fca5a5; }
-  .btn-answer.reveal-correct { border-color: var(--correct); background: var(--correct-bg); color: #86efac; opacity: 0.8; }
+  .stat-chip .num {
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--gold);
+  }
 
-  .explanation { background: rgba(201,168,76,0.05); border: 1px solid rgba(201,168,76,0.2); border-radius: 10px; padding: 16px; margin-top: 16px; font-size: 0.9rem; line-height: 1.8; color: #c4c4c4; display: none; }
+  .stat-chip .label {
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+
+  /* PROGRESS */
+  .progress-section {
+    margin-bottom: 30px;
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+    border-radius: 3px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .progress-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* QUESTION CARD */
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 20px;
+    box-shadow: var(--glow);
+    animation: slideIn 0.3s ease;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-num {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .q-topic {
+    display: inline-block;
+    background: rgba(37,99,235,0.1);
+    border: 1px solid rgba(37,99,235,0.3);
+    color: #60a5fa;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+
+  .q-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 28px;
+  }
+
+  /* ANSWER BUTTONS */
+  .answer-btns {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .btn-answer {
+    flex: 1;
+    padding: 16px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .btn-answer:hover:not(:disabled) {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(201,168,76,0.15);
+  }
+
+  .btn-answer.correct {
+    border-color: var(--correct);
+    background: var(--correct-bg);
+    color: #86efac;
+    animation: pulse 0.5s ease;
+  }
+
+  .btn-answer.wrong {
+    border-color: var(--wrong);
+    background: var(--wrong-bg);
+    color: #fca5a5;
+  }
+
+  .btn-answer.reveal-correct {
+    border-color: var(--correct);
+    background: var(--correct-bg);
+    color: #86efac;
+    opacity: 0.7;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+  }
+
+  .btn-icon { font-size: 1.3rem; }
+
+  /* EXPLANATION */
+  .explanation {
+    background: rgba(201,168,76,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 16px;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: #c4c4c4;
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
   .explanation.show { display: block; }
-  .explanation strong { color: var(--gold); }
 
-  .controls { display: flex; gap: 12px; justify-content: center; margin-top: 20px; }
-  .btn { padding: 12px 28px; border-radius: 10px; border: none; cursor: pointer; font-weight: 600; transition: all 0.2s; }
-  .btn-primary { background: linear-gradient(135deg, var(--gold-dark), var(--gold)); color: #0a0e1a; }
-  .btn-secondary { background: var(--card); border: 1px solid var(--border); color: var(--text); }
+  .explanation strong {
+    color: var(--gold);
+  }
 
-  .results-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 40px; text-align: center; display: none; }
-  .results-score { font-size: 4rem; font-weight: 900; color: var(--gold); }
-  
-  .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: var(--card); border: 1px solid var(--gold); padding: 12px 24px; border-radius: 8px; transition: 0.3s; z-index: 1000; }
+  /* CONTROLS */
+  .controls {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 12px 28px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: #0a0e1a;
+  }
+
+  .btn-primary:hover { filter: brightness(1.15); transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .btn-secondary:hover { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  /* TOPIC SELECTOR */
+  .topic-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 30px;
+  }
+
+  .topic-btn {
+    padding: 7px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 12px;
+    transition: all 0.2s;
+  }
+
+  .topic-btn.active, .topic-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.07);
+  }
+
+  /* LOADING */
+  .loading-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(10, 14, 26, 0.85);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+    backdrop-filter: blur(4px);
+  }
+
+  .loading-overlay.show { display: flex; }
+
+  .spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid var(--border);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .loading-text {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .loading-sub {
+    color: var(--text-muted);
+    font-size: 12px;
+    text-align: center;
+    max-width: 300px;
+  }
+
+  /* RESULTS */
+  .results-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    display: none;
+    animation: slideIn 0.4s ease;
+  }
+
+  .results-card.show { display: block; }
+
+  .results-score {
+    font-size: clamp(3rem, 10vw, 5rem);
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .results-label {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 30px;
+  }
+
+  .results-details {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+
+  .detail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .detail-num {
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .detail-label {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .color-correct { color: #4ade80; }
+  .color-wrong { color: #f87171; }
+
+  /* QUEUE PANEL */
+  .queue-info {
+    background: rgba(37,99,235,0.05);
+    border: 1px solid rgba(37,99,235,0.2);
+    border-radius: 10px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: #93c5fd;
+  }
+
+  .queue-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3b82f6;
+    animation: blink 1.5s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-80px);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 24px;
+    font-size: 14px;
+    z-index: 200;
+    transition: transform 0.3s ease;
+    white-space: nowrap;
+  }
+
   .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Error state */
+  .error-card {
+    background: rgba(220, 38, 38, 0.05);
+    border: 1px solid rgba(220, 38, 38, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: none;
+    text-align: center;
+  }
+
+  .error-card.show { display: block; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .answer-btns { flex-direction: column; }
+    .question-card { padding: 20px; }
+    .stats-bar { gap: 8px; }
+    .stat-chip { padding: 6px 14px; }
+  }
 </style>
 </head>
 <body>
+
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div class="loading-text" id="loadingText">جاري توليد الأسئلة...</div>
+  <div class="loading-sub" id="loadingSub">يتم تحليل محتوى الكتاب وإنشاء أسئلة متنوعة</div>
+</div>
 
 <div class="toast" id="toast"></div>
 
 <div class="container">
   <header>
     <div class="badge">محاضرات القانون التجاري</div>
-    <h1>اختبار الأوراق التجارية<br>والإفلاس</h1>
-    <p class="subtitle">دورة أسئلة تفاعلية - الفرقة الرابعة حقوق</p>
+    <h1>اختبار الأوراق التجارية<br>وعمليات البنوك والإفلاس</h1>
+    <p class="subtitle">د. كيلاني عبد الراضي محمود — كلية الحقوق، جامعة أسيوط</p>
   </header>
 
   <div class="stats-bar">
-    <div class="stat-chip"><span class="num" id="statTotal">134</span><span class="label">سؤال</span></div>
-    <div class="stat-chip"><span class="num" id="statScore" style="color:#4ade80">0</span><span class="label">صح</span></div>
-    <div class="stat-chip"><span class="num" id="statPct" style="color:var(--gold)">0%</span><span class="label">النسبة</span></div>
+    <div class="stat-chip">
+      <span class="num" id="statTotal">0</span>
+      <span class="label">إجمالي الأسئلة</span>
+    </div>
+    <div class="stat-chip">
+      <span class="num" id="statCurrent">0</span>
+      <span class="label">السؤال الحالي</span>
+    </div>
+    <div class="stat-chip">
+      <span class="num" id="statScore" style="color:#4ade80">0</span>
+      <span class="label">إجابات صحيحة</span>
+    </div>
+    <div class="stat-chip">
+      <span class="num" id="statPct" style="color:var(--gold)">0%</span>
+      <span class="label">النسبة المئوية</span>
+    </div>
   </div>
 
-  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-  <div class="progress-text">
-    <span id="progressLeft">اختر قسماً وابدأ</span>
-    <span id="progressRight">134 سؤال متاح</span>
+  <div class="progress-section">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text">
+      <span id="progressLeft">لم تبدأ بعد</span>
+      <span id="progressRight">500 سؤال مستهدف</span>
+    </div>
   </div>
 
+  <!-- Topic selector -->
   <div class="topic-selector" id="topicSelector">
     <button class="topic-btn active" onclick="selectTopic('all', this)">جميع المواضيع</button>
-    <button class="topic-btn" onclick="selectTopic('الأوراق التجارية', this)">الأوراق التجارية</button>
-    <button class="topic-btn" onclick="selectTopic('الكمبيالة', this)">الكمبيالة</button>
-    <button class="topic-btn" onclick="selectTopic('السند الإذني', this)">السند الإذني</button>
-    <button class="topic-btn" onclick="selectTopic('الشيك', this)">الشيك</button>
-    <button class="topic-btn" onclick="selectTopic('الإفلاس', this)">الإفلاس</button>
+    <button class="topic-btn" onclick="selectTopic('اوراق_تجارية', this)">الأوراق التجارية</button>
+    <button class="topic-btn" onclick="selectTopic('كمبيالة', this)">الكمبيالة</button>
+    <button class="topic-btn" onclick="selectTopic('سند_اذني', this)">السند الإذني</button>
+    <button class="topic-btn" onclick="selectTopic('شيك', this)">الشيك</button>
+    <button class="topic-btn" onclick="selectTopic('عمليات_بنوك', this)">عمليات البنوك</button>
+    <button class="topic-btn" onclick="selectTopic('افلاس', this)">الإفلاس</button>
   </div>
 
-  <div class="question-card" id="questionCard">
-    <div class="q-topic" id="qTopic">موضوع</div>
-    <div class="q-text" id="qText">نص السؤال</div>
+  <!-- Queue info -->
+  <div class="queue-info" id="queueInfo" style="display:none">
+    <div class="queue-dot"></div>
+    <span id="queueText">جاري تحميل المزيد من الأسئلة في الخلفية...</span>
+  </div>
+
+  <!-- Error -->
+  <div class="error-card" id="errorCard">
+    <div style="font-size:2rem;margin-bottom:10px">⚠️</div>
+    <p id="errorMsg">حدث خطأ في توليد الأسئلة</p>
+    <button class="btn btn-secondary" style="margin:15px auto 0;display:flex" onclick="retryGenerate()">إعادة المحاولة</button>
+  </div>
+
+  <!-- Question -->
+  <div class="question-card" id="questionCard" style="display:none">
+    <div class="q-num" id="qNum">سؤال 1 من 500</div>
+    <div class="q-topic" id="qTopic">الأوراق التجارية</div>
+    <div class="q-text" id="qText">النص</div>
     <div class="answer-btns">
-      <button class="btn-answer" id="btnTrue" onclick="checkAnswer(true)">صح</button>
-      <button class="btn-answer" id="btnFalse" onclick="checkAnswer(false)">خطأ</button>
+      <button class="btn-answer" id="btnTrue" onclick="answer(true)">
+        <span class="btn-icon">✓</span> صح
+      </button>
+      <button class="btn-answer" id="btnFalse" onclick="answer(false)">
+        <span class="btn-icon">✗</span> خطأ
+      </button>
     </div>
     <div class="explanation" id="explanation"></div>
   </div>
 
+  <!-- Results -->
   <div class="results-card" id="resultsCard">
-    <div class="results-score" id="resultsScore">0%</div>
-    <p style="margin-bottom: 20px;">نتيجة الاختبار</p>
-    <button class="btn btn-primary" onclick="location.reload()">إعادة الاختبار</button>
+    <div style="font-size:3rem;margin-bottom:16px">🏆</div>
+    <div class="results-score" id="resultsScore">85%</div>
+    <div class="results-label">النتيجة النهائية</div>
+    <div class="results-details">
+      <div class="detail-item">
+        <span class="detail-num color-correct" id="resCorrect">0</span>
+        <span class="detail-label">إجابات صحيحة</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-num color-wrong" id="resWrong">0</span>
+        <span class="detail-label">إجابات خاطئة</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-num" style="color:var(--gold)" id="resTotal">0</span>
+        <span class="detail-label">إجمالي الأسئلة</span>
+      </div>
+    </div>
+    <div id="resultMsg" style="color:var(--text-muted);font-size:14px;margin-bottom:24px"></div>
+    <button class="btn btn-primary" onclick="restartQuiz()">
+      <span>↺</span> بدء اختبار جديد
+    </button>
   </div>
 
+  <!-- Controls -->
   <div class="controls">
-    <button class="btn btn-primary" id="btnStart" onclick="startQuiz()">ابدأ الاختبار</button>
-    <button class="btn btn-secondary" id="btnNext" onclick="nextQuestion()" style="display:none">السؤال التالي</button>
+    <button class="btn btn-primary" id="btnStart" onclick="startQuiz()">
+      <span>▶</span> ابدأ الاختبار
+    </button>
+    <button class="btn btn-secondary" id="btnNext" onclick="nextQuestion()" disabled style="display:none">
+      السؤال التالي <span>←</span>
+    </button>
+    <button class="btn btn-secondary" id="btnSkip" onclick="skipQuestion()" style="display:none">
+      تخطي <span>⟩</span>
+    </button>
+    <button class="btn btn-secondary" id="btnFinish" onclick="finishQuiz()" style="display:none">
+      إنهاء الاختبار
+    </button>
   </div>
+
 </div>
 
+
 <script>
-// القاعدة البيانات (134 سؤال)
-const rawData = [
-    {"id":1,"text":"الأوراق التجارية هي محررات قابلة للتداول بالطرق التجارية وتمثل حقاً موضوعه مبلغ من النقود.","answer":true,"explanation":"هذا هو التعريف الجوهري للأوراق التجارية الذي استقر عليه الفقه والقضاء.","topic":"الأوراق التجارية"},
-    {"id":2,"text":"تسمى الأوراق التجارية في الفقه الفرنسي Effets de commerce أو السندات القابلة للتداول Titres négociables.","answer":true,"explanation":"هذه هي التسميات الفقهية والقانونية المتعددة للأوراق التجارية.","topic":"الأوراق التجارية"},
-    {"id":3,"text":"نظّم القانون التجاري المصري الجديد رقم 17 لسنة 1999 الأوراق التجارية في المواد من 387 إلى 549.","answer":true,"explanation":"هذه هي المواد المخصصة للأوراق التجارية في القانون التجاري الجديد.","topic":"الأوراق التجارية"},
-    {"id":4,"text":"الأوراق التجارية في القانون التجاري القديم كانت في المواد من 87 إلى 150.","answer":false,"explanation":"كانت في المواد من 105 إلى 194 من المجموعة التجارية الصادرة سنة 1883.","topic":"الأوراق التجارية"},
-    {"id":5,"text":"الشيك هو أداة وفاء تقوم مقام النقود وليس أداة ائتمان.","answer":true,"explanation":"الشيك بطبيعته أداة وفاء لا ائتمان، وهذا ما يميزه عن الكمبيالة والسند الإذني.","topic":"الأوراق التجارية"},
-    {"id":6,"text":"الكمبيالة أكثر الأوراق التجارية انتشاراً بين التجار في مصر.","answer":false,"explanation":"السند الإذني هو أكثر الأوراق التجارية انتشاراً بين التجار في مصر، أما الكمبيالة فتستخدم أساساً في المعاملات الخارجية.","topic":"الأوراق التجارية"},
-    {"id":7,"text":"إذا نُصّ في الورقة على أنها لا تقبل التداول بالتظهير فإنها لا تعد ورقة تجارية.","answer":true,"explanation":"تُعد حينئذ مجرد سند يثبت مديونية محرره، وينتقل الحق فيها بالحوالة المدنية.","topic":"الأوراق التجارية"},
-    {"id":8,"text":"وثيقة التأمين تُعد ورقة تجارية لأن محلها مبلغ نقدي.","answer":false,"explanation":"لا تعد ورقة تجارية لأن أداء المبلغ معلق على تحقق الخطر المؤمن منه، وهذا يفقدها شرط الكفاية الذاتية.","topic":"الأوراق التجارية"},
-    {"id":9,"text":"الأوراق المالية كالأسهم والسندات التي تصدرها الشركات تُعد من قبيل الأوراق التجارية.","answer":false,"explanation":"لا تعد أوراقاً تجارية لأنها صكوك طويلة الأجل تتعرض لتقلب الأسعار ولا تحل محل النقود.","topic":"الأوراق التجارية"},
-    {"id":10,"text":"من خصائص الأوراق التجارية: قابلية التداول، الكفاية الذاتية، استقلال التوقيعات، وتطهير الدفوع.","answer":true,"explanation":"هذه هي الخصائص الأساسية الأربع التي تميز الأوراق التجارية وتجعلها أداة وفاء فعالة.","topic":"الأوراق التجارية"},
-    {"id":11,"text":"أوراق البنكنوت (النقود الورقية) تعد أوراقاً تجارية لأنها تمثل حقاً بمبلغ من النقود وقابلة للتداول.","answer":false,"explanation":"لا تعد أوراقاً تجارية لأسباب شكلية وموضوعية عدة، منها أنها تصدر جملة بفئات متساوية وليس بمناسبة عملية قانونية معينة.","topic":"الأوراق التجارية"},
-    {"id":12,"text":"يجب أن يكون محل الورقة التجارية مبلغاً واحداً من النقود مستحقاً في تاريخ واحد (وحدة الدين ووحدة الاستحقاق).","answer":true,"explanation":"هذا شرط جوهري في الأوراق التجارية، فإذا قُسِّم المبلغ إلى أقساط خرجت الورقة عن نطاق الأوراق التجارية.","topic":"الأوراق التجارية"},
-    {"id":13,"text":"الكمبيالة صك يتضمن أمراً صادراً من الساحب إلى المسحوب عليه بأن يدفع مبلغاً نقدياً معيناً في تاريخ معين للمستفيد.","answer":true,"explanation":"هذا هو التعريف الفقهي المستقر للكمبيالة، وهي تفترض وجود ثلاثة أشخاص.","topic":"الكمبيالة"},
-    {"id":14,"text":"الكمبيالة عمل تجاري مطلق بصرف النظر عن صفة المتعاملين فيها أو طبيعة العملية التي أنشئت من أجلها.","answer":true,"explanation":"نصت المادة 387 تجاري على هذا المبدأ، فالكمبيالة تجارية بطبيعتها سواء وقع عليها تاجر أو غير تاجر.","topic":"الكمبيالة"},
-    {"id":15,"text":"البيانات الإلزامية للكمبيالة وفق المادة 397 تجاري تسعة بيانات.","answer":false,"explanation":"البيانات الإلزامية ثمانية وليست تسعة: كلمة كمبيالة، الأمر بالوفاء، اسم المسحوب عليه، ميعاد الاستحقاق، مكان الوفاء، اسم المستفيد، تاريخ ومكان الإصدار، توقيع الساحب.","topic":"الكمبيالة"},
-    {"id":16,"text":"يجب كتابة كلمة 'كمبيالة' في متن الصك وبنفس اللغة التي كُتب بها.","answer":true,"explanation":"نصت المادة 397/أ تجاري على هذا الشرط، ويُغني عن كتابة شرط الأمر أو الشخص.","topic":"الكمبيالة"},
-    {"id":17,"text":"إذا اختلف المبلغ المكتوب بالحروف عن المكتوب بالأرقام في الكمبيالة، يُعتبر المبلغ المكتوب بالأرقام.","answer":false,"explanation":"وفق المادة 384/1 تجاري تُعتبر العبرة بالمكتوب بالحروف لأن الزيغ أو الخطأ في الأرقام أقرب.","topic":"الكمبيالة"},
-    {"id":18,"text":"إذا كُتب المبلغ في الكمبيالة عدة مرات وتباينت، يُعتبر المبلغ الأقل.","answer":true,"explanation":"نصت المادة 384/2 تجاري على أنه عند الاختلاف بين مبالغ مكتوبة عدة مرات يُؤخذ بالأقل.","topic":"الكمبيالة"},
-    {"id":19,"text":"إذا خلت الكمبيالة من بيان ميعاد الاستحقاق تُعتبر باطلة.","answer":false,"explanation":"وفق المادة 380/أ تجاري تُعتبر مستحقة الوفاء لدى الاطلاع، وتبقى كمبيالة صحيحة.","topic":"الكمبيالة"},
-    {"id":20,"text":"إذا خلت الكمبيالة من بيان مكان الوفاء، يُعتبر المكان المبيَّن بجانب اسم المسحوب عليه مكاناً للوفاء.","answer":true,"explanation":"هذا ما نصت عليه المادة 380/ب تجاري لتفادي بطلان الكمبيالة لهذا السبب.","topic":"الكمبيالة"},
-    {"id":21,"text":"إذا خلت الكمبيالة من بيان مكان الإصدار، تُعتبر صادرة في المكان المبيَّن بجانب توقيع الساحب.","answer":true,"explanation":"هذا ما نصت عليه المادة 380/ج تجاري، وهي من الحالات الاستثنائية التي تُكمل فيها إرادة الأطراف.","topic":"الكمبيالة"},
-    {"id":22,"text":"يجب أن يكون ميعاد استحقاق الكمبيالة واحداً لا متعدداً.","answer":true,"explanation":"يُطلق على هذا شرط وحدة الاستحقاق، فإذا تضمنت مواعيد متعاقبة كانت باطلة وفق المادة 412/2 تجاري.","topic":"الكمبيالة"},
-    {"id":23,"text":"يمكن أن يكون ميعاد استحقاق الكمبيالة معلقاً على وفاة الساحب.","answer":false,"explanation":"لا يجوز أن يكون ميعاد الاستحقاق غير معين كوفاة الساحب، وإلا كانت الكمبيالة باطلة.","topic":"الكمبيالة"},
-    {"id":24,"text":"طرق تحديد ميعاد استحقاق الكمبيالة أربعة وفق المادة 412 تجاري.","answer":true,"explanation":"هي: لدى الاطلاع، بعد مدة من الاطلاع، بعد مدة من الإصدار، في تاريخ معين.","topic":"الكمبيالة"},
-    {"id":25,"text":"يشترط في توقيع الساحب على الكمبيالة أن يكون مقروءاً وإلا جاز للمحكمة اعتباره كأن لم يكن.","answer":true,"explanation":"نصت المادة 548/2 تجاري على هذا الشرط، وفي هذه الحالة يفقد الصك قيمته القانونية كورقة تجارية.","topic":"الكمبيالة"},
-    {"id":26,"text":"يجوز سحب الكمبيالة لأمر الساحب نفسه بحيث يكون الساحب هو المستفيد.","answer":true,"explanation":"أجازت المادة 381/1 تجاري ذلك، وهو ما يُعرف بالكمبيالة المسحوبة لأمر ساحبها.","topic":"الكمبيالة"},
-    {"id":27,"text":"يجوز سحب الكمبيالة على الساحب نفسه بحيث يكون الساحب والمسحوب عليه شخصاً واحداً.","answer":true,"explanation":"أجازت المادة 381/2 تجاري ذلك، وهو ما يُسمى بالكمبيالة المسحوبة على الساحب.","topic":"الكمبيالة"},
-    {"id":28,"text":"يجوز إصدار الكمبيالة لحاملها مباشرة دون تحديد اسم المستفيد.","answer":false,"explanation":"اشترطت المادة 397/و تجاري ذكر اسم المستفيد، غير أنه يجوز تداولها لحاملها عبر التظهير على بياض.","topic":"الكمبيالة"},
-    {"id":29,"text":"كمبيالة المجاملة صورتها أن يتفق شخصان على سحب كمبيالة دون وجود علاقة مديونية حقيقية بينهما.","answer":true,"explanation":"كمبيالة المجاملة محظورة قانوناً وتعد باطلة لأن سببها وإن وجد فهو غير مشروع لمخالفته النظام العام.","topic":"الكمبيالة"},
-    {"id":30,"text":"سن الرشد التجاري الذي يجوز فيه التوقيع على الأوراق التجارية هو 18 سنة ميلادية كاملة.","answer":false,"explanation":"سن الرشد التجاري 21 سنة ميلادية كاملة وفق المادة 44/2 مدني، وهي الأهلية اللازمة لمزاولة التجارة.","topic":"الكمبيالة"},
-    {"id":31,"text":"القاصر المأذون له بالتجارة يجوز له سحب الأوراق التجارية إذا بلغ 18 سنة.","answer":true,"explanation":"يشترط لصحة توقيع القاصر: بلوغ 18 سنة، وأن يكون السحب في حدود الإذن الصادر من المحكمة.","topic":"الكمبيالة"},
-    {"id":32,"text":"البطلان الناشئ عن نقص أهلية الموقع على الكمبيالة هو بطلان نسبي لمصلحته وحده.","answer":true,"explanation":"نصت المادة 385 تجاري على أن التزامات ناقصي الأهلية الناشئة عن توقيعاتهم على الكمبيالة باطلة بالنسبة لهم فقط.","topic":"الكمبيالة"},
-    {"id":33,"text":"يجوز للمحجور عليه لجنون أو عته التوقيع على الكمبيالة.","answer":false,"explanation":"المحجور عليه لجنون أو عته عديم الأهلية ولا يجوز له القيام بأي تصرف قانوني، والتوقيع يقع باطلاً بطلاناً مطلقاً.","topic":"الكمبيالة"},
-    {"id":34,"text":"إذا زُور توقيع الساحب على الكمبيالة أصبحت الورقة باطلة في مواجهة كل حامل ولو كان حسن النية.","answer":true,"explanation":"الدفع بالتزوير يُعدم الإرادة ولا يُطهره التظهير، ولذلك يمكن التمسك به في مواجهة أي حامل.","topic":"الكمبيالة"},
-    {"id":35,"text":"إذا شاب إرادة الساحب عيب من عيوب الإرادة كالتدليس، لا يجوز له التمسك بهذا العيب في مواجهة الحامل حسن النية.","answer":true,"explanation":"عيوب الإرادة بخلاف التزوير تُعتبر دفوعاً شخصية تُطهرها التظهير ولا يجوز التمسك بها أمام الحامل حسن النية.","topic":"الكمبيالة"},
-    {"id":36,"text":"التظهير الناقل للملكية هو بيان بسيط يكتبه المظهر ينقل بموجبه حقه الثابت في الورقة إلى المظهر إليه.","answer":true,"explanation":"هذا هو التعريف الدقيق للتظهير الناقل للملكية أو التظهير التام.","topic":"الكمبيالة"},
-    {"id":37,"text":"التظهير الجزئي على جزء من مبلغ الكمبيالة صحيح وينتج آثاره القانونية.","answer":false,"explanation":"وفق المادة 392/2 تجاري التظهير الجزئي باطل، إذ يشترط أن يرد التظهير على مبلغ الورقة بالكامل.","topic":"الكمبيالة"},
-    {"id":38,"text":"التظهير المعلق على شرط يُعتبر باطلاً بالكامل.","answer":false,"explanation":"التظهير صحيح ومنتج لآثاره، والشرط وحده هو الذي يُعتبر كأن لم يكن وفق المادة 392/1 تجاري.","topic":"الكمبيالة"},
-    {"id":39,"text":"يشترط لصحة التظهير أن يصدر من الحامل الشرعي للورقة.","answer":true,"explanation":"يجب أن يكون المظهر حاملاً شرعياً، فإذا تم التظهير من غير مالك اعتُبر بيعاً لملك الغير ووقع باطلاً.","topic":"الكمبيالة"},
-    {"id":40,"text":"سلسلة التظهيرات تُعد غير منقطعة إذا بدأت بتظهير المستفيد الأول وكان كل تظهير لاحق موقعاً من الشخص الذي ذُكر في التظهير السابق.","answer":true,"explanation":"هذا هو معيار الحامل الشرعي للورقة التجارية وفق المادة 396/1 تجاري.","topic":"الكمبيالة"},
-    {"id":41,"text":"التظهير على بياض يعني توقيع المظهر على الكمبيالة دون ذكر اسم المظهر إليه.","answer":true,"explanation":"أجازت المادة 393/2 تجاري ذلك، والتظهير على بياض لحاملها يُعتبر في حكم التظهير التام.","topic":"الكمبيالة"},
-    {"id":42,"text":"يجب كتابة التظهير على ظهر الكمبيالة دون سواه.","answer":false,"explanation":"يجوز كتابة التظهير على وجه الورقة أو ظهرها أو على الوصلة الملصقة بها إذا امتلأت الفراغات.","topic":"الكمبيالة"},
-    {"id":43,"text":"التظهير المكتوب في اتفاق مستقل عن الورقة التجارية يُعد تظهيراً صحيحاً.","answer":false,"explanation":"لا يُعد تظهيراً بل حوالة حق تسري عليها قواعد القانون المدني، لأن ذلك يتنافى مع مبدأ الكفاية الذاتية.","topic":"الكمبيالة"},
-    {"id":44,"text":"المظهر يضمن قبول الكمبيالة ووفاءها ما لم يشترط غير ذلك.","answer":true,"explanation":"نصت المادة 395/1 تجاري على هذا الالتزام، وهو ما يميز التظهير عن حوالة الحق المدنية.","topic":"الكمبيالة"},
-    {"id":45,"text":"التظهير التوكيلي ينقل ملكية الحق الثابت في الورقة إلى المظهر إليه.","answer":false,"explanation":"التظهير التوكيلي لا ينقل الملكية وإنما يُفوّض المظهر إليه في تحصيل قيمتها نيابة عن المظهر.","topic":"الكمبيالة"},
-    {"id":46,"text":"في حالة التظهير التأميني تطبق قاعدة تطهير الدفوع في حدود الدين المضمون بالرهن.","answer":true,"explanation":"نصت المادة 399/2 تجاري على أن حماية الحامل في هذا الشأن تكون في حدود دينه المضمون بالرهن.","topic":"الكمبيالة"},
-    {"id":47,"text":"آثار التظهير الناقل للملكية ثلاثة: انتقال الحقوق الصرفية، ضمان القبول والوفاء، تطهير الدفوع.","answer":true,"explanation":"هذه هي الآثار الثلاثة الرئيسية للتظهير التام التي تجعله أداة فعالة لتداول الأوراق التجارية.","topic":"الكمبيالة"},
-    {"id":48,"text":"قاعدة تطهير الدفوع تعني أن المدين في الورقة التجارية لا يستطيع مواجهة الحامل حسن النية بالدفوع الشخصية المتعلقة بعلاقاته السابقة.","answer":true,"explanation":"هذه القاعدة هي حجر الزاوية في قانون الصرف وأهم أثر للتظهير التام.","topic":"الكمبيالة"},
-    {"id":49,"text":"يُشترط لتطبيق قاعدة تطهير الدفوع أن يكون التظهير ناقلاً للملكية وأن يكون الحامل حسن النية.","answer":true,"explanation":"هذان شرطان جوهريان لا يمكن تطبيق القاعدة بدونهما.","topic":"الكمبيالة"},
-    {"id":50,"text":"حسن النية مفترض في الحامل الذي تلقى الورقة بمقتضى تظهير ناقل للملكية ويقع على المدين عبء إثبات سوء النية.","answer":true,"explanation":"هذا ما استقر عليه قضاء محكمة النقض المصرية، فعبء نقض قرينة حسن النية يقع على المدين.","topic":"الكمبيالة"},
-    {"id":51,"text":"قصد الإضرار بالمدين يتطلب التواطؤ بين المظهر والمظهر إليه.","answer":false,"explanation":"لا يتطلب توافر نية التواطؤ، بل يكفي أن يكون الحامل عالماً بالدفع الذي يحرم المدين من التمسك به ويقبل التظهير بقصد إضراره.","topic":"الكمبيالة"},
-    {"id":52,"text":"القبول في الكمبيالة يلزم المسحوب عليه بدفع قيمتها في ميعاد الاستحقاق.","answer":true,"explanation":"قبل توقيع المسحوب عليه بالقبول لا يُلزَم بالوفاء، أما بعد القبول فيصبح المدين الأصلي في الورقة.","topic":"الكمبيالة"},
-    {"id":53,"text":"المسحوب عليه الذي لم يقبل الكمبيالة يُعد ملزماً بالوفاء بقوة القانون.","answer":false,"explanation":"المسحوب عليه لا يلتزم بالوفاء إلا بعد توقيعه بالقبول، فقبل ذلك هو أجنبي عن الكمبيالة.","topic":"الكمبيالة"},
-    {"id":54,"text":"الضمان الاحتياطي هو ضمان ينشئه شخص ثالث للوفاء بقيمة الكمبيالة عند عدم وفاء المسحوب عليه.","answer":true,"explanation":"الضمان الاحتياطي (Aval) التزام صرفي مستقل، يضمن فيه الضامن الاحتياطي التزام موقع معين على الورقة.","topic":"الكمبيالة"},
-    {"id":55,"text":"الاحتجاج ورقة رسمية من أوراق المحضرين تثبت امتناع المسحوب عليه عن القبول أو الوفاء.","answer":true,"explanation":"الاحتجاج شرط إجرائي لممارسة حق الرجوع الصرفي على الموقعين، وهو ورقة رسمية يُحررها المحضر.","topic":"الكمبيالة"},
-    {"id":56,"text":"احتجاج عدم الوفاء يُعمل في يوم الاستحقاق أو أحد اليومين التجاريين التاليين.","answer":true,"explanation":"هذه هي المواعيد القانونية لعمل احتجاج عدم الوفاء وفق القانون التجاري.","topic":"الكمبيالة"},
-    {"id":57,"text":"شرط الرجوع بلا مصاريف يُعفي الحامل من تقديم الكمبيالة للمسحوب عليه طالباً الوفاء.","answer":false,"explanation":"الشرط يُعفي من تحرير الاحتجاج فقط، لكن الحامل لا يُعفى من واجب تقديم الكمبيالة لطلب الوفاء وإخطار الموقعين.","topic":"الكمبيالة"},
-    {"id":58,"text":"تقادم دعوى الحامل على المسحوب عليه القابل ثلاث سنوات من تاريخ الاستحقاق.","answer":true,"explanation":"هذه هي مدة التقادم الخاصة بدعوى الحامل على المسحوب عليه القابل وهي الأطول بين مدد التقادم الصرفية.","topic":"الكمبيالة"},
-    {"id":59,"text":"تقادم دعوى الحامل على الساحب والمظهرين سنة واحدة من تاريخ الاحتجاج.","answer":true,"explanation":"مدة سنة هي مدة تقادم دعوى الحامل على الساحب والمظهرين وذلك من تاريخ الاحتجاج.","topic":"الكمبيالة"},
-    {"id":60,"text":"تقادم دعاوى المظهرين بعضهم البعض ست سنوات من يوم الوفاء.","answer":false,"explanation":"المدة ست أشهر وليست ست سنوات من يوم الوفاء أو من يوم إقامة الدعوى عليهم.","topic":"الكمبيالة"},
-    {"id":61,"text":"السند الإذني يتضمن أمراً من الساحب إلى المسحوب عليه بالدفع.","answer":false,"explanation":"السند الإذني يتضمن تعهداً من محرره بالدفع للمستفيد، وليس أمراً. هذا الفارق الجوهري يميزه عن الكمبيالة.","topic":"السند الإذني"},
-    {"id":62,"text":"السند الإذني يفترض عند إنشائه وجود شخصين فقط: المحرر والمستفيد.","answer":true,"explanation":"خلافاً للكمبيالة التي تفترض ثلاثة أشخاص، السند الإذني يقوم على طرفين فقط هما المحرر (المدين) والمستفيد (الدائن).","topic":"السند الإذني"},
-    {"id":63,"text":"السند الإذني هو أكثر الأوراق التجارية انتشاراً في المعاملات الداخلية في مصر.","answer":true,"explanation":"صحيح، يشيع استخدامه بين التجار وغيرهم في مصر لإثبات الديون المدنية والتجارية على حد سواء.","topic":"السند الإذني"},
-    {"id":64,"text":"المحرر في السند الإذني هو الدائن ويسمى المستفيد هو المدين.","answer":false,"explanation":"العكس صحيح، المحرر هو المدين الذي يتعهد بالدفع، والمستفيد هو الدائن الذي يحق له قبض المبلغ.","topic":"السند الإذني"},
-    {"id":65,"text":"تسري على السند الإذني أحكام الكمبيالة بالقدر الذي لا يتعارض مع طبيعته.","answer":true,"explanation":"المشرع أحال على أحكام الكمبيالة فيما لم ينص عليه صراحة في السند الإذني باعتبارها الأصل العام.","topic":"السند الإذني"},
-    {"id":66,"text":"لا يجوز تظهير السند الإذني لأنه ليس كمبيالة.","answer":false,"explanation":"يجوز تظهير السند الإذني كسائر الأوراق التجارية وتسري عليه أحكام التظهير المقررة للكمبيالة.","topic":"السند الإذني"},
-    {"id":67,"text":"السند الإذني في ظل القانون التجاري القديم كان يُعد عملاً تجارياً مطلقاً كالكمبيالة.","answer":false,"explanation":"في ظل القانون القديم كان السند الإذني يعتبر تجارياً فقط إذا حرره تاجر أو نشأ عن عملية تجارية، أما في القانون الجديد فهو عمل تجاري مطلق.","topic":"السند الإذني"},
-    {"id":68,"text":"الشيك لا يقبل القبول من المسحوب عليه (البنك).","answer":true,"explanation":"الشيك أداة وفاء لا ائتمان، ولهذا لا يرد عليه القبول الذي يُعد خاصية الكمبيالة فقط.","topic":"الشيك"},
-    {"id":69,"text":"المسحوب عليه في الشيك يجب أن يكون بنكاً دائماً.","answer":true,"explanation":"هذا شرط جوهري يميز الشيك عن الكمبيالة، إذ لا يجوز سحب الشيك على غير بنك.","topic":"الشيك"},
-    {"id":70,"text":"يجوز إصدار شيك دون أن يكون للساحب رصيد في البنك وقت الإصدار.","answer":false,"explanation":"يشترط وجود مقابل وفاء (رصيد كافٍ) وقت إصدار الشيك، وإصداره دون رصيد يُعد جريمة جنائية.","topic":"الشيك"},
-    {"id":71,"text":"الشيك المسطر يُدفع فقط لبنك أو لعميل البنك.","answer":true,"explanation":"التسطير يعني رسم خطين متوازيين على الشيك، مما يجعل الوفاء به لا يتم إلا من خلال بنك لبنك أو لعميله.","topic":"الشيك"},
-    {"id":72,"text":"الشيك المعتمد يؤكد البنك فيه وجود رصيد كافٍ للساحب.","answer":true,"explanation":"باعتماد الشيك يلتزم البنك بتجنيب المبلغ وضمان الوفاء، مما يزيد من الثقة في الشيك.","topic":"الشيك"},
-    {"id":73,"text":"مدة تقديم الشيك للوفاء في مصر ستة أشهر من تاريخ الإصدار.","answer":true,"explanation":"هذه هي المدة القانونية لتقديم الشيك للوفاء في مصر، وهي أطول من المدة في دول أخرى.","topic":"الشيك"},
-    {"id":74,"text":"إصدار شيك بدون رصيد كافٍ أو بدون رصيد أصلاً يُعد مجرد مخالفة مدنية لا جريمة جنائية.","answer":false,"explanation":"إصدار شيك بدون رصيد جريمة جنائية يعاقب عليها القانون المصري بالغرامة أو الحبس.","topic":"الشيك"},
-    {"id":75,"text":"يجوز للمحكمة إلزام مُصدِر الشيك بدون رصيد بالسجن حتى لو سدّد قيمة الشيك قبل رفع الدعوى.","answer":false,"explanation":"الوفاء بقيمة الشيك قبل رفع الدعوى أو خلال معينة قد يُعفي من العقوبة وفق الشروط المقررة قانوناً.","topic":"الشيك"},
-    {"id":76,"text":"الشيك لحامله ينتقل بمجرد التسليم دون حاجة إلى تظهير.","answer":true,"explanation":"الشيك لحامله ينتقل بالمناولة (التسليم) كسائر الأوراق التجارية المصدرة لحاملها.","topic":"الشيك"},
-    {"id":77,"text":"تقادم دعوى الحامل على الساحب والمظهرين في الشيك ست أشهر من انقضاء مدة التقديم للوفاء.","answer":true,"explanation":"هذه هي مدة تقادم دعوى الرجوع في الشيك، وهي أقصر من مثيلتها في الكمبيالة.","topic":"الشيك"},
-    {"id":78,"text":"الإفلاس يشترط فيه أن يكون المدين تاجراً وأن يتوقف عن دفع ديونه التجارية.","answer":true,"explanation":"هذان هما الشرطان الأساسيان للإفلاس، فلا يفلس غير التجار ولا يُعتبر المدين مفلساً بمجرد الإعسار.","topic":"الإفلاس"},
-    {"id":79,"text":"حكم إشهار الإفلاس يترتب عليه غل يد المفلس عن إدارة أمواله والتصرف فيها.","answer":true,"explanation":"هذا هو الأثر الرئيسي لحكم إشهار الإفلاس، إذ يحل أمين التفليسة محل المفلس في إدارة أمواله.","topic":"الإفلاس"},
-    {"id":80,"text":"فترة الريبة هي الفترة التي تلي صدور حكم إشهار الإفلاس والتي يُطعن فيها بتصرفات المفلس.","answer":false,"explanation":"فترة الريبة هي الفترة التي تسبق حكم الإفلاس، وهي التي يُطعن في تصرفات المفلس التي اتخذها خلالها.","topic":"الإفلاس"},
-    {"id":81,"text":"البطلان الوجوبي في الإفلاس يسري على بعض التصرفات التي أبرمها المفلس خلال فترة الريبة.","answer":true,"explanation":"بعض التصرفات كالوفاء بديون مؤجلة خلال فترة الريبة تقع باطلة حتماً وفق المادة 598 تجاري.","topic":"الإفلاس"},
-    {"id":82,"text":"يحق للدائنين العاديين في الإفلاس التقدم بديونهم للمطالبة بها من أموال التفليسة.","answer":true,"explanation":"في الإفلاس يجتمع جميع الدائنين ويُفضل بعضهم على بعض وفق ترتيب قانوني محدد.","topic":"الإفلاس"},
-    {"id":83,"text":"يجوز لأمين التفليسة تظهير الأوراق التجارية الصادرة لصالح المفلس.","answer":true,"explanation":"نصت المادة 641/1 تجاري على أن أمين التفليسة يقوم بجميع الأعمال اللازمة للمحافظة على حقوق المفلس، والتظهير نوع من استيفاء الديون.","topic":"الإفلاس"},
-    {"id":84,"text":"إعادة الاعتبار تعني رد أهلية المفلس للقيام بالأعمال التجارية بعد انتهاء إجراءات الإفلاس والوفاء بالديون.","answer":true,"explanation":"إعادة الاعتبار هي الإجراء القانوني الذي يُعيد للمفلس أهليته التجارية الكاملة.","topic":"الإفلاس"},
-    {"id":85,"text":"الإفلاس بالتدليس هو أشد أنواع الإفلاس خطورة ويُعاقب عليه جنائياً.","answer":true,"explanation":"الإفلاس بالتدليس يقترن بغش وتحايل على الدائنين ويُعد جريمة جنائية خلافاً للإفلاس بالتقصير.","topic":"الإفلاس"},
-    {"id":86,"text":"يجوز للمفلس بعد صدور حكم الإفلاس التصرف في أمواله بالبيع أو الهبة.","answer":false,"explanation":"بعد صدور حكم الإفلاس يُغل يد المفلس عن التصرف في أمواله ويحل أمين التفليسة محله.","topic":"الإفلاس"},
-    {"id":87,"text":"الصلح الواقي من الإفلاس يُبرَم بين المدين ودائنيه لتفادي الإفلاس.","answer":true,"explanation":"الصلح الواقي من الإفلاس اتفاق يُعقد بين التاجر ودائنيه ليتفادى الوقوع في الإفلاس.","topic":"الإفلاس"},
-    {"id":88,"text":"جماعة الدائنين في الإفلاس تتمتع بالشخصية القانونية.","answer":true,"explanation":"جماعة الدائنين هي كيان قانوني مستقل يمثلها أمين التفليسة الذي يستمد سلطاته من القانون مباشرة.","topic":"الإفلاس"},
-    {"id":89,"text":"يقع حكم إشهار الإفلاس في مواجهة المفلس فقط دون الغير.","answer":false,"explanation":"حكم الإفلاس يقع في مواجهة الجميع ويُعتبر حجة على كافة الدائنين والأطراف الثالثة.","topic":"الإفلاس"},
-    {"id":90,"text":"التوقف عن الدفع في الإفلاس يعني عجزاً مالياً مطلقاً لا يملك معه المدين أي أصول.","answer":false,"explanation":"التوقف عن الدفع هو الامتناع عن سداد الديون التجارية المستحقة، وليس بالضرورة عجزاً كلياً، فقد يكون للمدين أصول لكنها غير سائلة.","topic":"الإفلاس"},
-    {"id":91,"text":"الأوراق التجارية أعمال تجارية بطبيعتها وفق المادة 387 تجاري.","answer":true,"explanation":"اعتبرها المشرع أعمالاً تجارية مطلقة بصرف النظر عن صفة المتعاملين بها أو طبيعة العملية التي أنشئت من أجلها.","topic":"الأوراق التجارية"},
-    {"id":92,"text":"حوالة الحق المدنية تنقل الحق بكل أوصافه وعيوبه، بخلاف التظهير الذي يُطهر الحق من الدفوع.","answer":true,"explanation":"هذا هو الفارق الجوهري بين التظهير وحوالة الحق، مما يجعل التظهير أكثر فاعلية كوسيلة لتداول الأوراق التجارية.","topic":"الأوراق التجارية"},
-    {"id":93,"text":"لا يُشترط في حوالة الحق المدنية إعلان المدين بها لتكون نافذة في مواجهته.","answer":false,"explanation":"وفق المادة 305 مدني لا تكون الحوالة نافذة في مواجهة المدين إلا إذا قبلها أو أُعلِن بها.","topic":"الأوراق التجارية"},
-    {"id":94,"text":"المحيل في حوالة الحق يضمن للمحال له وجود الحق وقت الحوالة ويساره أيضاً.","answer":false,"explanation":"المحيل يضمن فقط وجود الحق وقت الحوالة لا يسار المدين، إلا إذا وُجد اتفاق خاص على ضمان اليسار.","topic":"الأوراق التجارية"},
-    {"id":95,"text":"قاعدة تطهير الدفوع تطبق على السندات المدنية إذا ظُهِّرت.","answer":false,"explanation":"قاعدة تطهير الدفوع تنفرد بها الأوراق التجارية، ولا تطبق على السندات المدنية كقاعدة عامة.","topic":"الأوراق التجارية"},
-    {"id":96,"text":"المتعاملون بالأوراق التجارية يلتزمون بالتضامن فيما بينهم.","answer":true,"explanation":"التضامن بين الموقعين على الورقة التجارية مبدأ جوهري يُعزز ضمان الوفاء للحامل.","topic":"الأوراق التجارية"},
-    {"id":97,"text":"استقلال التوقيعات على الورقة التجارية يعني أن كل توقيع يُنشئ التزاماً مستقلاً.","answer":true,"explanation":"مبدأ استقلال التوقيعات يعني أن بطلان توقيع لا يؤثر في صحة التوقيعات الأخرى على نفس الورقة.","topic":"الأوراق التجارية"},
-    {"id":98,"text":"بطلان توقيع الساحب على الكمبيالة يستلزم بطلان توقيعات باقي الموقعين عليها.","answer":false,"explanation":"مبدأ استقلال التوقيعات يقضي بأن بطلان توقيع لا يمتد إلى التوقيعات الأخرى الصحيحة على نفس الورقة.","topic":"الأوراق التجارية"},
-    {"id":99,"text":"الوفاء الجزئي بقيمة الورقة التجارية لا يجوز للحامل رفضه.","answer":false,"explanation":"يجوز للحامل رفض الوفاء الجزئي لأن الورقة التجارية تقتضي الوفاء الكامل بمبلغها الواحد في ميعاد الاستحقاق.","topic":"الأوراق التجارية"},
-    {"id":100,"text":"الورقة التجارية تصلح مبدأ ثبوت بالكتابة إذا فقدت شروطها الشكلية.","answer":true,"explanation":"الورقة التجارية الفاقدة لبعض شروطها قد تتحول إلى سند عادي يثبت الالتزام المدني بقواعد الإثبات المدنية.","topic":"الأوراق التجارية"},
-    {"id":101,"text":"تحول الكمبيالة إلى سند إذني يحدث عند غياب اسم المسحوب عليه مع توافر باقي شروط السند الإذني.","answer":true,"explanation":"الكمبيالة الباطلة ككمبيالة قد تصلح سنداً إذنياً إذا توافرت فيها شروط السند الإذني وفق قاعدة التحول.","topic":"الكمبيالة"},
-    {"id":102,"text":"الورقة التجارية الخالية من جميع البيانات لكنها تحمل توقيع الساحب تُعد كمبيالة منقوصة.","answer":false,"explanation":"الورقة الخالية من جميع البيانات ولا تحمل سوى توقيع الساحب تتجرد من كل أثر قانوني كورقة تجارية.","topic":"الكمبيالة"},
-    {"id":103,"text":"الكمبيالة الخالية من كلمة 'كمبيالة' في متنها باطلة ككمبيالة لكن قد تصلح سنداً إذنياً إذا تضمنت شرط الإذن.","answer":true,"explanation":"هذه من حالات التحول القانوني للكمبيالة الباطلة إلى ورقة تجارية أخرى.","topic":"الكمبيالة"},
-    {"id":104,"text":"القابل للكمبيالة الذي لم يرد القبول يظل ملزماً في مواجهة الحامل.","answer":false,"explanation":"المسحوب عليه غير القابل لا يلتزم صرفياً بالكمبيالة، ويبقى مسؤوليته محدودة بعلاقته مع الساحب فقط.","topic":"الكمبيالة"},
-    {"id":105,"text":"التظهير اللاحق لميعاد الاستحقاق يرتب نفس آثار التظهير السابق عليه.","answer":false,"explanation":"التظهير اللاحق لميعاد احتجاج عدم الوفاء أو لانتهاء ميعاد تحريره يرتب آثار حوالة الحق المدنية فقط، لا آثار التظهير التام.","topic":"الكمبيالة"},
-    {"id":106,"text":"سن الرشد اللازم لمزاولة التجارة في القانون المصري 21 سنة ميلادية كاملة وفق المادة 44/2 مدني.","answer":true,"explanation":"هذه هي السن التي يكتسب عندها الشخص الأهلية التجارية الكاملة لمزاولة التجارة.","topic":"الكمبيالة"},
-    {"id":107,"text":"القاصر الذي بلغ 18 سنة يجوز له مزاولة التجارة دون إذن المحكمة.","answer":false,"explanation":"يجب الحصول على إذن المحكمة لمزاولة التجارة، والإذن قد يكون مطلقاً أو مقيداً بنوع تجارة أو مبلغ معين.","topic":"الكمبيالة"},
-    {"id":108,"text":"البطلان المطلق للكمبيالة يجوز لكل ذي مصلحة التمسك به.","answer":true,"explanation":"البطلان المطلق يختلف عن البطلان النسبي الذي يقتصر التمسك به على ناقص الأهلية أو عديمها.","topic":"الكمبيالة"},
-    {"id":109,"text":"بطلان توقيع القاصر على الكمبيالة بطلان نسبي يحق له وحده التمسك به دون غيره من الموقعين.","answer":true,"explanation":"نصت المادة 385 تجاري على هذا الاستثناء تطبيقاً لمبدأ استقلال التوقيعات وحماية القاصر.","topic":"الكمبيالة"},
-    {"id":110,"text":"يستطيع القاصر بعد بلوغه سن الرشد إجازة السحب فيصبح توقيعه صحيحاً بأثر رجعي.","answer":true,"explanation":"الإجازة اللاحقة للتصرف الباطل بطلاناً نسبياً تُصحح التصرف وتمنحه أثراً رجعياً.","topic":"الكمبيالة"},
-    {"id":111,"text":"المحجور عليه لسفه أو غفلة حكمه حكم الصبي غير المميز ويعد عديم الأهلية.","answer":false,"explanation":"المحجور عليه لسفه أو غفلة يأخذ حكم الصبي المميز (ناقص الأهلية)، لا عديم الأهلية الذي هو المحجور لجنون أو عته.","topic":"الكمبيالة"},
-    {"id":112,"text":"الضامن الاحتياطي يلتزم بنفس مقدار التزام من ضمنه من الموقعين على الكمبيالة.","answer":true,"explanation":"الضمان الاحتياطي مرتبط بالشخص المضمون، فيلتزم الضامن الاحتياطي بنفس التزام الشخص الذي ضمنه.","topic":"الكمبيالة"},
-    {"id":113,"text":"يجوز أن يصدر الضمان الاحتياطي من المسحوب عليه القابل.","answer":false,"explanation":"الضمان الاحتياطي يصدر من شخص ثالث غير الموقعين الأصليين لضمان وفاء أحدهم، فلا يصدر من المسحوب عليه القابل لأنه هو الملتزم أصلاً.","topic":"الكمبيالة"},
-    {"id":114,"text":"الأشخاص الملتزمون بموجب الكمبيالة مسؤولون بالتضامن قبل حاملها.","answer":true,"explanation":"نصت المادة 442 تجاري على هذا المبدأ، مما يمنح الحامل حق الرجوع على أي من الموقعين منفردين أو مجتمعين.","topic":"الكمبيالة"},
-    {"id":115,"text":"رفع الدعوى على أحد الملتزمين بالكمبيالة يمنع الرجوع على الباقين.","answer":false,"explanation":"نصت المادة 442/4 تجاري صراحة على أن الدعوى المقامة على أحد الملتزمين لا تحول دون الرجوع على الباقين.","topic":"الكمبيالة"},
-    {"id":116,"text":"إذا أوفى أحد الموقعين بقيمة الكمبيالة يحق له الرجوع على الموقعين السابقين له دون اللاحقين.","answer":true,"explanation":"كل موقع على الكمبيالة مضمون من السابقين وضامن للاحقين، فإذا وفى رجع على من قبله دون من بعده.","topic":"الكمبيالة"},
-    {"id":117,"text":"مقابل الوفاء في الكمبيالة هو العلاقة بين الساحب والمسحوب عليه التي تجيز للساحب إصدار الأمر للمسحوب عليه بالدفع.","answer":true,"explanation":"مقابل الوفاء هو الأساس القانوني الذي يخول الساحب سحب الكمبيالة على المسحوب عليه.","topic":"الكمبيالة"},
-    {"id":118,"text":"المحكوم عليه بإشهار إفلاسه يفقد أهليته للتقاضي في الشؤون المتعلقة بأمواله.","answer":true,"explanation":"صدور حكم الإفلاس يترتب عليه غل يد المفلس عن إدارة أمواله، فيحل أمين التفليسة محله في التقاضي.","topic":"الإفلاس"},
-    {"id":119,"text":"الإفلاس في القانون المصري يشمل غير التجار إذا كانت ديونهم تجارية.","answer":false,"explanation":"الإفلاس في القانون المصري قاصر على التجار فقط، أما غير التجار فيخضعون لنظام الإعسار المدني.","topic":"الإفلاس"},
-    {"id":120,"text":"يجوز للحامل حسن النية رفع دعوى الصرف على الساحب حتى لو أهمل في عمل الاحتجاج.","answer":false,"explanation":"إهمال الحامل في عمل الاحتجاج يُسقط حقه في الرجوع الصرفي على المظهرين والساحب، إلا في مواجهة المسحوب عليه القابل.","topic":"الكمبيالة"},
-    {"id":121,"text":"الكفاية الذاتية للورقة التجارية تعني اشتمالها على البيانات الكافية لتحديد الالتزام دون الحاجة إلى الرجوع لوثائق خارجية.","answer":true,"explanation":"مبدأ الكفاية الذاتية يجعل الورقة التجارية مكتفية بذاتها، فلا يُعتد بالاتفاقات الخارجية في مواجهة الحامل حسن النية.","topic":"الأوراق التجارية"},
-    {"id":122,"text":"إذا أحالت الورقة التجارية إلى اتفاقات خارجها لتحديد مقدار الدين فقدت صفتها كورقة تجارية.","answer":true,"explanation":"قضت محكمة النقض بأن الورقة المتصلة بكشف حساب وقيمتها معلقة على خلوه من الزيغ ليست ورقة تجارية.","topic":"الأوراق التجارية"},
-    {"id":123,"text":"التظهير الذي يصدر بعد انتهاء المدة المحددة لعمل احتجاج عدم الوفاء يُرتب آثار التظهير التام.","answer":false,"explanation":"التظهير اللاحق لانتهاء ميعاد الاحتجاج يرتب آثار حوالة الحق المدنية فقط لا آثار التظهير التام.","topic":"الكمبيالة"},
-    {"id":124,"text":"تظهير الورقة التجارية بواسطة وكيل يوجب على الوكيل إظهار صفته في التظهير.","answer":true,"explanation":"يجب أن يذكر الوكيل عبارة تكشف عن صفته كـ'بالوكالة عن فلان'، وإلا التزم شخصياً في مواجهة الموقعين.","topic":"الكمبيالة"},
-    {"id":125,"text":"الوكيل الذي تجاوز حدود وكالته في تظهير الكمبيالة لا يلتزم شخصياً لأنه يتصرف نيابة عن الموكل.","answer":false,"explanation":"وفق المادة 398 تجاري مَن وقّع كمبيالة نيابة عن آخر بغير تفويض منه يصبح بتوقيعه ملزماً شخصياً.","topic":"الكمبيالة"},
-    {"id":126,"text":"يتقادم الحق الثابت في الأوراق التجارية عموماً بمضي ثلاث سنوات.","answer":false,"explanation":"مدد التقادم في الأوراق التجارية متعددة ومختلفة حسب نوع الدعوى والطرف المدعى عليه (ثلاث سنوات، سنة، ستة أشهر).","topic":"الأوراق التجارية"},
-    {"id":127,"text":"الاحتجاج الذي لا يُعمل في الميعاد القانوني يُسقط حق الحامل في الرجوع على الموقعين.","answer":true,"explanation":"إغفال الاحتجاج أو التأخير فيه يُسقط الدعوى الصرفية على الساحب والمظهرين، وإن ظل الحق قائماً في مواجهة المسحوب عليه القابل.","topic":"الكمبيالة"},
-    {"id":128,"text":"القبول في الكمبيالة يكون بتوقيع المسحوب عليه على الوجه أو الظهر مكتوباً فيه كلمة 'مقبول'.","answer":true,"explanation":"القبول شرط شكلي يتمثل في توقيع المسحوب عليه عادة على الوجه مع كلمة 'مقبول' أو ما يفيد هذا المعنى.","topic":"الكمبيالة"},
-    {"id":129,"text":"يجوز للمسحوب عليه أن يحدد في قبوله مبلغاً أقل من مبلغ الكمبيالة (قبول جزئي).","answer":true,"explanation":"القبول الجزئي قد يرد على جزء من المبلغ، وفي هذه الحالة يجب على الحامل تحرير احتجاج بعدم القبول للجزء الباقي.","topic":"الكمبيالة"},
-    {"id":130,"text":"الكمبيالة للأمر (للمستفيد) تنتقل بالتظهير، بينما الكمبيالة لحاملها تنتقل بالمناولة (التسليم).","answer":true,"explanation":"هذا هو الفارق في طريقة تداول الكمبيالة بحسب الشكل الذي صدرت به.","topic":"الكمبيالة"},
-    {"id":131,"text":"الشيك السياحي يختلف عن الشيك العادي في أنه مصمم للاستخدام في السفر ولا يحتاج إلى توقيع إضافي.","answer":false,"explanation":"الشيك السياحي يتطلب توقيعاً مزدوجاً: عند الشراء وعند الصرف، مما يُعزز الأمان ويمنع الاحتيال.","topic":"الشيك"},
-    {"id":132,"text":"تسطير الشيك يعني وضع خطين متوازيين مائلين على وجهه لتقييد دفعه.","answer":true,"explanation":"التسطير العام (خطان فارغان) يُقيد الدفع لبنك أو عميل بنك، والتسطير الخاص (ذكر البنك) يُقيده لبنك بعينه.","topic":"الشيك"},
-    {"id":133,"text":"يجوز لحامل الشيك المسطر محو التسطير.","answer":false,"explanation":"محو التسطير لا يُعتد به ويُعد كمن لم يكن، ويُعتبر التسطير جزءاً لا يتجزأ من الشيك.","topic":"الشيك"},
-    {"id":134,"text":"الشيك للتسوية الحسابية لا يجوز صرفه نقداً بل يتم قيده في الحساب.","answer":true,"explanation":"هذا النوع من الشيكات يضمن عدم ضياع الأموال ويتم التعامل به عبر القيود المحاسبية فقط.","topic":"الشيك"}
+// =================== 300 أسئلة ثابتة ===================
+const ALL_QUESTIONS = [
+{"id":1,"text":"الأوراق التجارية صكوك قابلة للتداول بالطرق التجارية وتمثل حقاً موضوعه مبلغ من النقود.","answer":true,"explanation":"هذا هو التعريف الجوهري للأوراق التجارية الذي استقر عليه الفقه والقضاء المصري.","topic":"الأوراق التجارية"},
+{"id":2,"text":"الكمبيالة أكثر الأوراق التجارية انتشاراً بين التجار في مصر في المعاملات الداخلية.","answer":false,"explanation":"السند الإذني هو الأكثر انتشاراً داخلياً، أما الكمبيالة فتُستخدم أساساً في المعاملات الخارجية.","topic":"الأوراق التجارية"},
+{"id":3,"text":"نظّم القانون التجاري الجديد رقم 17 لسنة 1999 الأوراق التجارية في 172 مادة من 387 إلى 549.","answer":true,"explanation":"هذا ما نص عليه القانون التجاري الجديد الصادر سنة 1999.","topic":"الأوراق التجارية"},
+{"id":4,"text":"الشيك أداة ائتمان تقوم مقام النقود في المعاملات التجارية.","answer":false,"explanation":"الشيك أداة وفاء لا ائتمان، وهذا ما يميزه عن الكمبيالة والسند الإذني.","topic":"الشيك"},
+{"id":5,"text":"الأوراق التجارية أعمال تجارية مطلقة بصرف النظر عن صفة أطرافها أو طبيعة المعاملة.","answer":true,"explanation":"نصت المادة 387 تجاري على هذا المبدأ صراحةً.","topic":"الأوراق التجارية"},
+{"id":6,"text":"من خصائص الأوراق التجارية: قابلية التداول، الكفاية الذاتية، استقلال التوقيعات، تطهير الدفوع.","answer":true,"explanation":"هذه الخصائص الأربع هي السمات المميزة للأوراق التجارية.","topic":"الأوراق التجارية"},
+{"id":7,"text":"وثيقة التأمين تُعد ورقة تجارية لأن محلها مبلغ نقدي قابل للتداول.","answer":false,"explanation":"لا تعد ورقة تجارية لأن أداء المبلغ معلق على تحقق خطر خارجي، مما يفقدها شرط الكفاية الذاتية.","topic":"الأوراق التجارية"},
+{"id":8,"text":"الأوراق المالية كالأسهم والسندات تُعد من قبيل الأوراق التجارية.","answer":false,"explanation":"لا تُعد أوراقاً تجارية لأنها صكوك طويلة الأجل تتعرض لتقلب الأسعار ولا تحل محل النقود.","topic":"الأوراق التجارية"},
+{"id":9,"text":"الكفاية الذاتية للورقة التجارية تعني أنها مكتفية بنفسها دون الحاجة لوثائق خارجية.","answer":true,"explanation":"شرط الكفاية الذاتية يجعل الحق الثابت في الورقة واضحاً من متنها دون إحالة خارجية.","topic":"الأوراق التجارية"},
+{"id":10,"text":"يجب أن يكون مبلغ الورقة التجارية محدداً بدقة ولا يتوقف تحديده على عوامل خارجية.","answer":true,"explanation":"تحديد المبلغ بدقة شرط جوهري للكفاية الذاتية التي تتطلبها الأوراق التجارية.","topic":"الأوراق التجارية"},
+{"id":11,"text":"الكمبيالة صك يتضمن أمراً من الساحب إلى المسحوب عليه بدفع مبلغ للمستفيد في تاريخ معين.","answer":true,"explanation":"هذا هو التعريف الفقهي المستقر للكمبيالة التي تفترض وجود ثلاثة أشخاص.","topic":"الكمبيالة"},
+{"id":12,"text":"البيانات الإلزامية للكمبيالة وفق المادة 397 تجاري عشرة بيانات.","answer":false,"explanation":"البيانات الإلزامية ثمانية لا عشرة: كلمة كمبيالة، الأمر بالدفع، اسم المسحوب عليه، الاستحقاق، مكان الوفاء، المستفيد، تاريخ ومكان الإصدار، توقيع الساحب.","topic":"الكمبيالة"},
+{"id":13,"text":"إذا اختلف المبلغ بالحروف عن الأرقام في الكمبيالة يُعتبر المكتوب بالحروف وفق المادة 384/1.","answer":true,"explanation":"المادة 384/1 تجاري تقضي بالأخذ بالمبلغ المكتوب بالحروف عند الاختلاف.","topic":"الكمبيالة"},
+{"id":14,"text":"إذا كتب المبلغ في الكمبيالة عدة مرات وتباينت، يُعتبر المبلغ الأكبر.","answer":false,"explanation":"وفق المادة 384/2 تجاري يُؤخذ بالمبلغ الأقل عند الاختلاف بين مبالغ متعددة.","topic":"الكمبيالة"},
+{"id":15,"text":"الكمبيالة الخالية من ميعاد الاستحقاق تُعتبر مستحقة لدى الاطلاع.","answer":true,"explanation":"نصت المادة 380/أ تجاري على هذا الحكم لتفادي بطلان الكمبيالة لهذا السبب.","topic":"الكمبيالة"},
+{"id":16,"text":"إذا خلت الكمبيالة من مكان الوفاء يُعتبر المكان المبيَّن بجانب اسم المسحوب عليه مكاناً للوفاء.","answer":true,"explanation":"هذا ما نصت عليه المادة 380/ب تجاري صراحةً.","topic":"الكمبيالة"},
+{"id":17,"text":"إذا خلت الكمبيالة من مكان الإصدار تُعتبر صادرة من المكان بجانب توقيع الساحب.","answer":true,"explanation":"نصت المادة 380/ج تجاري على هذا الحكم.","topic":"الكمبيالة"},
+{"id":18,"text":"طرق تحديد ميعاد استحقاق الكمبيالة ست طرق وفق القانون التجاري.","answer":false,"explanation":"طرق التحديد أربعة فقط: لدى الاطلاع، بعد مدة من الاطلاع، بعد مدة من الإصدار، في تاريخ معين.","topic":"الكمبيالة"},
+{"id":19,"text":"يجوز سحب الكمبيالة لأمر الساحب نفسه فيكون هو المستفيد.","answer":true,"explanation":"أجازت المادة 381/1 تجاري ذلك صراحةً.","topic":"الكمبيالة"},
+{"id":20,"text":"يجوز سحب الكمبيالة على الساحب نفسه فيكون الساحب والمسحوب عليه شخصاً واحداً.","answer":true,"explanation":"أجازت المادة 381/2 تجاري ذلك أيضاً.","topic":"الكمبيالة"},
+{"id":21,"text":"كمبيالة المجاملة باطلة لأن سببها مخالف للنظام العام.","answer":true,"explanation":"كمبيالة المجاملة تُصدر دون وجود مديونية حقيقية وتعد باطلة.","topic":"الكمبيالة"},
+{"id":22,"text":"سن الرشد التجاري في مصر 18 سنة ميلادية كاملة.","answer":false,"explanation":"سن الرشد التجاري 21 سنة وفق المادة 44/2 مدني.","topic":"الكمبيالة"},
+{"id":23,"text":"البطلان الناشئ عن نقص أهلية الموقع على الكمبيالة بطلان نسبي لمصلحته وحده.","answer":true,"explanation":"نصت المادة 385 تجاري على هذا الحكم تطبيقاً لمبدأ استقلال التوقيعات.","topic":"الكمبيالة"},
+{"id":24,"text":"التظهير الجزئي على جزء من مبلغ الكمبيالة صحيح وينتج آثاره.","answer":false,"explanation":"التظهير الجزئي باطل وفق المادة 392/2 تجاري، يجب أن يرد على المبلغ كاملاً.","topic":"الكمبيالة"},
+{"id":25,"text":"التظهير المعلق على شرط صحيح لكن الشرط ذاته يُعتبر كأن لم يكن.","answer":true,"explanation":"هذا ما نصت عليه المادة 392/1 تجاري: التظهير صحيح والشرط لاغٍ.","topic":"الكمبيالة"},
+{"id":26,"text":"المظهر يضمن قبول الكمبيالة ووفاءها ما لم يشترط غير ذلك.","answer":true,"explanation":"نصت المادة 395/1 تجاري على هذا الالتزام الذي يميز التظهير عن حوالة الحق.","topic":"الكمبيالة"},
+{"id":27,"text":"التظهير التوكيلي ينقل ملكية الحق الثابت في الكمبيالة إلى المظهر إليه.","answer":false,"explanation":"التظهير التوكيلي يُفوض المظهر إليه في تحصيل القيمة نيابةً لا نقلاً للملكية.","topic":"الكمبيالة"},
+{"id":28,"text":"في التظهير التوكيلي يجوز للمدين التمسك بالدفوع الشخصية ضد المظهر في مواجهة المظهر إليه.","answer":true,"explanation":"لا تطبق قاعدة تطهير الدفوع على التظهير التوكيلي لأن المظهر إليه وكيل لا مالك.","topic":"الكمبيالة"},
+{"id":29,"text":"قاعدة تطهير الدفوع تعني أن المدين لا يستطيع مواجهة الحامل حسن النية بالدفوع الشخصية.","answer":true,"explanation":"هذه القاعدة هي حجر الزاوية في قانون الصرف وأهم أثر للتظهير التام.","topic":"الكمبيالة"},
+{"id":30,"text":"التزوير من الدفوع التي يطهرها التظهير ولا يجوز التمسك بها أمام الحامل حسن النية.","answer":false,"explanation":"التزوير يُعدم الإرادة وهو من الدفوع التي لا يطهرها التظهير، يجوز التمسك به أمام الجميع.","topic":"الكمبيالة"},
+{"id":31,"text":"القبول في الكمبيالة يلزم المسحوب عليه بالوفاء عند حلول ميعاد الاستحقاق.","answer":true,"explanation":"بعد القبول يصبح المسحوب عليه المدين الأصلي والملزم الرئيسي بالوفاء.","topic":"الكمبيالة"},
+{"id":32,"text":"المسحوب عليه الذي لم يوقع بالقبول يُعد ملزماً صرفياً بقوة القانون.","answer":false,"explanation":"المسحوب عليه لا يلتزم صرفياً إلا بتوقيعه بالقبول، قبل ذلك هو أجنبي عن الكمبيالة.","topic":"الكمبيالة"},
+{"id":33,"text":"الضمان الاحتياطي التزام مستقل عن الالتزامات الأخرى في الكمبيالة.","answer":true,"explanation":"الضمان الاحتياطي (Aval) التزام صرفي مستقل يضمن فيه الضامن وفاء الورقة.","topic":"الكمبيالة"},
+{"id":34,"text":"الاحتجاج ورقة رسمية يُحررها المحضر تثبت امتناع المسحوب عليه عن القبول أو الوفاء.","answer":true,"explanation":"الاحتجاج شرط إجرائي لممارسة حق الرجوع الصرفي على الموقعين.","topic":"الكمبيالة"},
+{"id":35,"text":"احتجاج عدم الوفاء يُعمل في اليوم التالي لميعاد الاستحقاق فقط.","answer":false,"explanation":"يُعمل في يوم الاستحقاق أو أحد اليومين التجاريين التاليين.","topic":"الكمبيالة"},
+{"id":36,"text":"تقادم دعوى الحامل على المسحوب عليه القابل ثلاث سنوات من تاريخ الاستحقاق.","answer":true,"explanation":"هذه أطول مدة تقادم صرفي في الكمبيالة وتخص دعوى الحامل على القابل.","topic":"الكمبيالة"},
+{"id":37,"text":"تقادم دعوى الحامل على الساحب والمظهرين سنة واحدة من تاريخ الاحتجاج.","answer":true,"explanation":"مدة سنة هي مدة تقادم دعوى الحامل على الساحب والمظهرين.","topic":"الكمبيالة"},
+{"id":38,"text":"تقادم دعاوى المظهرين بعضهم ست سنوات من يوم الوفاء.","answer":false,"explanation":"المدة ست أشهر فقط من يوم الوفاء أو من يوم إقامة الدعوى عليهم.","topic":"الكمبيالة"},
+{"id":39,"text":"السند الإذني يتضمن تعهداً من محرره بدفع مبلغ معين للمستفيد.","answer":true,"explanation":"السند الإذني يتضمن تعهداً لا أمراً، وهذا الفارق الجوهري يميزه عن الكمبيالة.","topic":"السند الإذني"},
+{"id":40,"text":"السند الإذني يفترض عند إنشائه وجود ثلاثة أشخاص كالكمبيالة.","answer":false,"explanation":"السند الإذني يقوم على طرفين فقط: المحرر (المدين) والمستفيد (الدائن).","topic":"السند الإذني"},
+{"id":41,"text":"المسحوب عليه في الشيك يجب أن يكون بنكاً دائماً.","answer":true,"explanation":"هذا شرط جوهري يميز الشيك عن الكمبيالة حيث لا يجوز سحب الشيك على غير بنك.","topic":"الشيك"},
+{"id":42,"text":"الشيك يرد عليه القبول من البنك المسحوب عليه.","answer":false,"explanation":"الشيك لا يرد عليه القبول أصلاً، البنك إما يصرفه أو يرفض الصرف.","topic":"الشيك"},
+{"id":43,"text":"مدة تقديم الشيك للوفاء في مصر ستة أشهر من تاريخ الإصدار.","answer":true,"explanation":"هذه هي المدة القانونية المقررة لتقديم الشيك للوفاء في مصر.","topic":"الشيك"},
+{"id":44,"text":"إصدار شيك بدون رصيد كافٍ مجرد مسؤولية مدنية لا جنائية.","answer":false,"explanation":"إصدار شيك بدون رصيد جريمة جنائية يعاقب عليها القانون المصري.","topic":"الشيك"},
+{"id":45,"text":"الشيك المسطر يُدفع فقط لبنك أو لعميل البنك.","answer":true,"explanation":"التسطير يُقيد الصرف ويجعله لا يتم إلا من خلال بنك لبنك أو لعميله.","topic":"الشيك"},
+{"id":46,"text":"يجوز محو التسطير من الشيك واعتباره شيكاً عادياً.","answer":false,"explanation":"محو التسطير لا يُعتد به قانوناً، ويُعدّ التسطير جزءاً لا يتجزأ من الشيك.","topic":"الشيك"},
+{"id":47,"text":"الشيك المعتمد يؤكد البنك فيه وجود رصيد كافٍ مجنَّب للساحب.","answer":true,"explanation":"باعتماد الشيك يحجز البنك المبلغ ضماناً للوفاء مما يزيد الثقة في الشيك.","topic":"الشيك"},
+{"id":48,"text":"الإفلاس يشترط أن يكون المدين تاجراً وأن يتوقف عن دفع ديونه التجارية.","answer":true,"explanation":"هذان هما الشرطان الأساسيان للإفلاس في القانون المصري.","topic":"الإفلاس"},
+{"id":49,"text":"التوقف عن دفع الديون المدنية كافٍ لإشهار إفلاس التاجر.","answer":false,"explanation":"يجب أن يكون التوقف عن دفع الديون التجارية تحديداً، فالديون المدنية تؤدي للإعسار لا الإفلاس.","topic":"الإفلاس"},
+{"id":50,"text":"حكم إشهار الإفلاس يترتب عليه غل يد المفلس عن إدارة أمواله والتصرف فيها.","answer":true,"explanation":"هذا هو الأثر الرئيسي لحكم إشهار الإفلاس.","topic":"الإفلاس"},
+{"id":51,"text":"فترة الريبة هي الفترة التي تلي صدور حكم الإفلاس.","answer":false,"explanation":"فترة الريبة هي الفترة التي تسبق حكم الإفلاس، وفيها يُطعن في تصرفات المفلس.","topic":"الإفلاس"},
+{"id":52,"text":"الإفلاس ينشأ بمجرد توقف التاجر عن دفع ديونه دون حاجة لحكم قضائي.","answer":false,"explanation":"الإفلاس لا ينشأ إلا بحكم قضائي يُشهره، والتوقف عن الدفع هو السبب المقدَّم للمحكمة.","topic":"الإفلاس"},
+{"id":53,"text":"يحق لأمين التفليسة تظهير الأوراق التجارية الصادرة لصالح المفلس.","answer":true,"explanation":"أمين التفليسة يقوم بجميع الأعمال اللازمة للمحافظة على حقوق التفليسة.","topic":"الإفلاس"},
+{"id":54,"text":"الإفلاس بالتدليس أشد عقوبةً من الإفلاس بالتقصير.","answer":true,"explanation":"الإفلاس بالتدليس يقترن بغش وتحايل على الدائنين ويعاقب عليه بعقوبة أشد.","topic":"الإفلاس"},
+{"id":55,"text":"إعادة الاعتبار تعيد للمفلس أهليته التجارية الكاملة بعد الوفاء بديونه.","answer":true,"explanation":"إعادة الاعتبار هي الإجراء القانوني الذي يُعيد للمفلس أهليته التجارية.","topic":"الإفلاس"},
+{"id":56,"text":"مبدأ استقلال التوقيعات يعني أن بطلان توقيع لا يؤثر في صحة التوقيعات الأخرى.","answer":true,"explanation":"هذا المبدأ الجوهري يضمن استمرار سريان الكمبيالة حتى عند بطلان بعض التوقيعات.","topic":"الأوراق التجارية"},
+{"id":57,"text":"حوالة الحق المدنية تنقل الحق بكل عيوبه ودفوعه بخلاف التظهير الذي يطهره.","answer":true,"explanation":"هذا الفارق الجوهري بين التظهير وحوالة الحق يجعل الأوراق التجارية أكثر فاعلية.","topic":"الأوراق التجارية"},
+{"id":58,"text":"حوالة الحق المدنية لا تحتاج لإخطار المدين لتكون نافذة في مواجهته.","answer":false,"explanation":"وفق المادة 305 مدني لا تكون الحوالة نافذة في مواجهة المدين إلا إذا قبلها أو أُعلِن بها.","topic":"الأوراق التجارية"},
+{"id":59,"text":"الوصلة ورقة تُلصق بالكمبيالة لكتابة تظهيرات جديدة عندما تمتلئ.","answer":true,"explanation":"الوصلة (Allonge) جزء لا يتجزأ من الكمبيالة عند لصقها بها.","topic":"الكمبيالة"},
+{"id":60,"text":"التظهير على بياض يعني كتابة اسم المظهر إليه فقط دون توقيع المظهر.","answer":false,"explanation":"التظهير على بياض يعني توقيع المظهر دون ذكر اسم المظهر إليه.","topic":"الكمبيالة"},
+{"id":61,"text":"كل كمبيالة تُعتبر قابلة للتداول بالتظهير حتى لو لم يُنص على ذلك فيها.","answer":true,"explanation":"نصت المادة 391/1 تجاري على هذه القاعدة.","topic":"الكمبيالة"},
+{"id":62,"text":"التظهير اللاحق لميعاد الاستحقاق يرتب نفس آثار التظهير السابق.","answer":false,"explanation":"التظهير اللاحق لميعاد احتجاج عدم الوفاء يرتب آثار حوالة الحق المدنية فقط.","topic":"الكمبيالة"},
+{"id":63,"text":"يجوز تظهير الكمبيالة لأحد الموقعين السابقين عليها كالساحب.","answer":true,"explanation":"نصت المادة 391/3 تجاري على جواز التظهير للساحب أو المسحوب عليه أو أي ملتزم آخر.","topic":"الكمبيالة"},
+{"id":64,"text":"مقابل الوفاء في الكمبيالة هو العلاقة بين الساحب والمسحوب عليه التي تُجيز للأول إصدار الأمر للثاني بالدفع.","answer":true,"explanation":"مقابل الوفاء هو الأساس القانوني الذي يخوّل الساحب سحب الكمبيالة.","topic":"الكمبيالة"},
+{"id":65,"text":"يُشترط قانوناً ذكر مقابل الوفاء في متن الكمبيالة.","answer":false,"explanation":"القانون التجاري الجديد لم يشترط ذكر مقابل الوفاء في متن الكمبيالة، فهو مفترض.","topic":"الكمبيالة"},
+{"id":66,"text":"الضامن الاحتياطي الذي لم يُذكر فيه من يضمنه يُعدّ ضامناً للساحب.","answer":true,"explanation":"في حالة الإبهام يُعدّ الضمان للساحب المنشئ للكمبيالة باعتباره الملتزم الأصلي.","topic":"الكمبيالة"},
+{"id":67,"text":"الأشخاص الملتزمون بموجب الكمبيالة مسؤولون بالتضامن قِبَل حاملها.","answer":true,"explanation":"نصت المادة 442 تجاري على هذا المبدأ مما يمنح الحامل حق الرجوع على أيهم شاء.","topic":"الكمبيالة"},
+{"id":68,"text":"رفع الدعوى على أحد الملتزمين بالكمبيالة يمنع الرجوع على الباقين.","answer":false,"explanation":"نصت المادة 442/4 تجاري على أن الدعوى على أحدهم لا تحول دون الرجوع على الباقين.","topic":"الكمبيالة"},
+{"id":69,"text":"القاصر المأذون له بالتجارة يجوز له التوقيع على الأوراق التجارية إذا بلغ 18 سنة.","answer":true,"explanation":"يشترط لذلك بلوغه 18 سنة وصدور إذن من المحكمة بمزاولة التجارة.","topic":"الأهلية"},
+{"id":70,"text":"السند الإذني أكثر الأوراق التجارية انتشاراً في المعاملات الداخلية بمصر.","answer":true,"explanation":"السند الإذني هو الأكثر استخداماً في المعاملات الداخلية بين التجار وغيرهم في مصر.","topic":"السند الإذني"},
+{"id":71,"text":"في السند الإذني لا يوجد مسحوب عليه لأن المحرر هو المدين الأصلي.","answer":true,"explanation":"السند الإذني يقوم على طرفين فقط، المحرر الذي يتعهد بالدفع والمستفيد.","topic":"السند الإذني"},
+{"id":72,"text":"تسري على السند الإذني جميع أحكام الكمبيالة دون استثناء.","answer":false,"explanation":"تسري عليه أحكام الكمبيالة فقط بالقدر الذي لا يتعارض مع طبيعته.","topic":"السند الإذني"},
+{"id":73,"text":"السند الإذني في القانون التجاري الجديد عمل تجاري مطلق حتى لو صدر من غير تاجر.","answer":true,"explanation":"القانون الجديد اعتبر جميع الأوراق التجارية أعمالاً تجارية مطلقة.","topic":"السند الإذني"},
+{"id":74,"text":"شرط الرجوع بلا مصاريف الذي يضعه الساحب يُعفي من الاحتجاج في مواجهة جميع الموقعين.","answer":true,"explanation":"إذا وضعه الساحب يسري على جميع الموقعين وفق المادة 441/2 تجاري.","topic":"الكمبيالة"},
+{"id":75,"text":"شرط الرجوع بلا مصاريف الذي يضعه أحد المظهرين يسري على الملتزمين جميعاً.","answer":false,"explanation":"إذا وضعه المظهر يسري فقط في مواجهة هذا المظهر وحده دون غيره.","topic":"الكمبيالة"},
+{"id":76,"text":"الصلح الواقي من الإفلاس اتفاق يُبرم بين التاجر ودائنيه لتفادي الوقوع في الإفلاس.","answer":true,"explanation":"هذا هو تعريف الصلح الواقي وهو بديل للإفلاس يحافظ على استمرار النشاط التجاري.","topic":"الإفلاس"},
+{"id":77,"text":"جماعة الدائنين في الإفلاس تتمتع بالشخصية القانونية المستقلة.","answer":true,"explanation":"جماعة الدائنين كيان قانوني مستقل يمثلها أمين التفليسة الذي يستمد سلطته من القانون.","topic":"الإفلاس"},
+{"id":78,"text":"يتحمل الحامل الذي أهمل في عمل الاحتجاج في موعده فقدان حق الرجوع على المسحوب عليه القابل.","answer":false,"explanation":"إهمال الاحتجاج يسقط الرجوع على الساحب والمظهرين فقط، لكن الدعوى على القابل تبقى.","topic":"الكمبيالة"},
+{"id":79,"text":"الحامل الشرعي للكمبيالة هو من يثبت حقه بسلسلة غير منقطعة من التظهيرات.","answer":true,"explanation":"هذا هو التعريف القانوني للحامل الشرعي وفق المادة 396 تجاري.","topic":"الكمبيالة"},
+{"id":80,"text":"الورقة التجارية التي تُحيل لوثيقة خارجية لتحديد المبلغ تتحول إلى سند مدني.","answer":true,"explanation":"فقدان الكفاية الذاتية يُخرجها من نطاق الأوراق التجارية إلى نطاق السندات المدنية.","topic":"الأوراق التجارية"},
+{"id":81,"text":"تقادم دعوى الحامل على الساحب في الشيك ست أشهر من انتهاء مدة التقديم.","answer":true,"explanation":"هذه هي مدة تقادم دعوى الحامل على الساحب في الشيك.","topic":"الشيك"},
+{"id":82,"text":"الشيك لحامله يتداول بالتظهير فقط.","answer":false,"explanation":"الشيك لحامله ينتقل بالمناولة (التسليم المادي) دون حاجة للتظهير.","topic":"الشيك"},
+{"id":83,"text":"مبدأ وحدة الدين ووحدة الاستحقاق يعني أن الكمبيالة تتضمن التزاماً واحداً مستحقاً في تاريخ واحد.","answer":true,"explanation":"هذا المبدأ يمنع تضمين الكمبيالة مبالغ متعددة أو مواعيد استحقاق متعاقبة.","topic":"الكمبيالة"},
+{"id":84,"text":"يجوز للكمبيالة أن تتضمن أقساطاً متعددة مستحقة في تواريخ مختلفة.","answer":false,"explanation":"مخالفة مبدأ وحدة الاستحقاق يُبطل الكمبيالة وفق المادة 412/2 تجاري.","topic":"الكمبيالة"},
+{"id":85,"text":"انقضاء التقادم الصرفي لا يمنع الحامل من رفع دعوى الإثراء بلا سبب.","answer":true,"explanation":"حتى بعد التقادم الصرفي يبقى الحق في دعوى الإثراء بلا سبب ضد من استفاد بدون مسوّغ.","topic":"الأوراق التجارية"},
+{"id":86,"text":"إفلاس الساحب قبل ميعاد الاستحقاق يُجيز للحامل الرجوع الصرفي قبل موعده.","answer":true,"explanation":"إفلاس أي من الموقعين من أسباب الرجوع قبل الاستحقاق المقررة في القانون.","topic":"الكمبيالة"},
+{"id":87,"text":"يجوز للمحكمة في دعاوى الصرف منح المدين مهلة قضائية للوفاء.","answer":false,"explanation":"المحاكم لا تملك منح مهلة قضائية في الدعاوى الصرفية، الالتزام الصرفي لا يقبل التأجيل القضائي.","topic":"الكمبيالة"},
+{"id":88,"text":"الكمبيالة الخالية من كلمة 'كمبيالة' في متنها قد تتحول إلى سند إذني إذا توافرت شروطه.","answer":true,"explanation":"هذه حالة التحول القانوني، الكمبيالة الباطلة قد تصلح سنداً إذنياً إذا استوفى شروطه.","topic":"الكمبيالة"},
+{"id":89,"text":"يجوز إصدار الكمبيالة شفهياً في الحالات الطارئة.","answer":false,"explanation":"الكتابة ركن جوهري منشئ للالتزام الصرفي لا وسيلة إثبات فقط.","topic":"الكمبيالة"},
+{"id":90,"text":"الشيك المسطر تسطيراً خاصاً لا يُدفع إلا للبنك المذكور بين الخطين أو لعميله.","answer":true,"explanation":"التسطير الخاص يُقيد الصرف لبنك معين بذاته أو لعميله مباشرة.","topic":"الشيك"},
+{"id":91,"text":"حامل الكمبيالة يستطيع مطالبة أي من الموقعين بكامل قيمتها دون ترتيب معين.","answer":true,"explanation":"التضامن الصرفي الخارجي يُجيز للحامل الرجوع على أيهم شاء بكامل المبلغ.","topic":"الكمبيالة"},
+{"id":92,"text":"الحامل الذي وفّى له أحد الموقعين يلتزم بإعادة الكمبيالة مؤشراً عليها بالمخالصة.","answer":true,"explanation":"المدين الذي يوفي يستحق استلام الكمبيالة مختومة بالمخالصة لإثبات الوفاء.","topic":"الكمبيالة"},
+{"id":93,"text":"في شركات التضامن يؤدي إفلاس الشركة إلى إفلاس الشركاء المتضامنين تلقائياً.","answer":true,"explanation":"الشركاء المتضامنون مسؤولون مسؤولية شخصية غير محدودة فيترتب على إفلاس الشركة إفلاسهم.","topic":"الإفلاس"},
+{"id":94,"text":"الوارث الذي تلقى الكمبيالة عن طريق الإرث يستفيد من قاعدة تطهير الدفوع.","answer":false,"explanation":"الوارث لا يكتسب الحق بالتظهير بل بالإرث، فلا يستفيد من قاعدة تطهير الدفوع.","topic":"الكمبيالة"},
+{"id":95,"text":"ميعاد الاستحقاق الواقع في يوم عطلة رسمية يُؤجَّل إلى أول يوم عمل تالٍ.","answer":true,"explanation":"هذا ما استقر عليه العرف التجاري والقانون لضمان إمكانية الوفاء.","topic":"الكمبيالة"},
+{"id":96,"text":"التظهير المكتوب في وثيقة مستقلة عن الكمبيالة يُعدّ حوالة حق لا تظهيراً صرفياً.","answer":true,"explanation":"التظهير يجب أن يكون مكتوباً على الورقة ذاتها أو وصلتها، وإلا كان حوالة مدنية.","topic":"الكمبيالة"},
+{"id":97,"text":"إفلاس أحد المظهرين يُنهي التزامات الموقعين الآخرين تجاه الحامل.","answer":false,"explanation":"إفلاس أحد الموقعين لا يؤثر على التزامات الآخرين لأن كل التزام صرفي مستقل.","topic":"الإفلاس"},
+{"id":98,"text":"حكم الإفلاس حجة في مواجهة جميع الأطراف لا المفلس فقط.","answer":true,"explanation":"حكم الإفلاس يقع في مواجهة الجميع ويعتبر حجة على كافة الدائنين والأطراف.","topic":"الإفلاس"},
+{"id":99,"text":"الخصم المصرفي يعني تحويل الكمبيالة نقداً لدى البنك قبل ميعاد الاستحقاق مقابل عمولة.","answer":true,"explanation":"عملية الخصم تُتيح للحامل الحصول على قيمة الكمبيالة مبكراً مقابل استنزال الفائدة.","topic":"الأوراق التجارية"},
+{"id":100,"text":"التظهير على الشيك بعد انتهاء مدة التقديم للوفاء له آثار التظهير التام.","answer":false,"explanation":"التظهير اللاحق على ميعاد التقديم في الشيك يرتب آثار الحوالة المدنية فقط.","topic":"الشيك"},
+{"id":101,"text":"الكمبيالة المستحقة بعد مدة من الإصدار تُقدَّم للقبول اختيارياً لا وجوباً.","answer":true,"explanation":"تقديم هذا النوع من الكمبيالات للقبول اختياري إلا إذا اشترط الساحب خلاف ذلك.","topic":"الكمبيالة"},
+{"id":102,"text":"الحامل الذي رفض الوفاء الجزئي المعروض من المسحوب عليه يتحمل نفقات الاحتجاج عن الجزء المرفوض.","answer":true,"explanation":"الحامل الذي يرفع رفضاً مشروعاً الوفاء الجزئي يتحمل نفقات الإجراءات الإضافية.","topic":"الكمبيالة"},
+{"id":103,"text":"المفلس يحتفظ بأهليته الشخصية في الأمور غير المالية بعد صدور حكم الإفلاس.","answer":true,"explanation":"غل يد المفلس يقتصر على الأمور المالية وإدارة الأموال فقط.","topic":"الإفلاس"},
+{"id":104,"text":"يجوز للمفلس بعد صدور حكم إشهار إفلاسه التصرف في أمواله بالبيع.","answer":false,"explanation":"بعد الحكم يُغَل يد المفلس عن التصرف ويحل أمين التفليسة محله.","topic":"الإفلاس"},
+{"id":105,"text":"القبول الجزئي من المسحوب عليه يُلزمه بالجزء المقبول ويُحرَّر احتجاج للباقي.","answer":true,"explanation":"القبول الجزئي صحيح ويُلزم القابل بالجزء المقبول فحسب.","topic":"الكمبيالة"},
+{"id":106,"text":"يجوز للمسحوب عليه الوفاء بالكمبيالة قبل ميعاد الاستحقاق بناءً على طلب الحامل.","answer":false,"explanation":"المسحوب عليه لا يُلزَم بالوفاء المبكر، وإذا وفى قبل الميعاد دون رجوع للساحب تحمّل مخاطره.","topic":"الكمبيالة"},
+{"id":107,"text":"يحل جميع ديون المفلس المؤجلة بمجرد صدور حكم إشهار الإفلاس.","answer":true,"explanation":"حلول الديون المؤجلة من أهم آثار حكم الإفلاس لضمان مساواة الدائنين.","topic":"الإفلاس"},
+{"id":108,"text":"أمين التفليسة يمثل المفلس شخصياً ويستمد سلطته منه.","answer":false,"explanation":"أمين التفليسة يمثل جماعة الدائنين ويستمد سلطته من القانون مباشرة لا من المفلس.","topic":"الإفلاس"},
+{"id":109,"text":"التظهير التأميني لا يمنح المظهر إليه حق إعادة التظهير ناقلاً للملكية.","answer":true,"explanation":"المظهر إليه في التظهير التأميني لا يملك سوى الحقوق اللازمة لصيانة حقه كدائن مرتهن.","topic":"الكمبيالة"},
+{"id":110,"text":"حامل الكمبيالة يستطيع المطالبة بفوائد التأخير من تاريخ الاستحقاق.","answer":true,"explanation":"الحامل يستحق الفوائد القانونية من تاريخ الاستحقاق عند امتناع المسحوب عليه عن الوفاء.","topic":"الكمبيالة"},
+{"id":111,"text":"كلمة 'كمبيالة' في متن الصك شرط شكلي يمكن الاستغناء عنه إذا تضح من الصياغة أنها كمبيالة.","answer":false,"explanation":"ذكر كلمة 'كمبيالة' شرط إلزامي منصوص عليه في المادة 397/أ تجاري ولا يمكن الاستغناء عنه.","topic":"الكمبيالة"},
+{"id":112,"text":"المحجور عليه لجنون لا يجوز له التوقيع على الأوراق التجارية.","answer":true,"explanation":"المحجور لجنون عديم الأهلية وتوقيعه باطل بطلاناً مطلقاً.","topic":"الأهلية"},
+{"id":113,"text":"البطلان لنقص الأهلية يمتد لجميع توقيعات الكمبيالة لاستقلال التوقيعات.","answer":false,"explanation":"مبدأ استقلال التوقيعات يعني أن بطلان توقيع واحد لا يؤثر في صحة التوقيعات الأخرى.","topic":"الأهلية"},
+{"id":114,"text":"انقضاء الإفلاس بانتهاء إجراءات التفليسة يمنح المفلس أهليته التجارية تلقائياً.","answer":false,"explanation":"الأهلية لا تعود تلقائياً، بل تستلزم إجراءات إعادة الاعتبار القانونية.","topic":"الإفلاس"},
+{"id":115,"text":"الشيك يُعدّ ورقة تجارية حتى لو صدر بين غير تجار لتسوية دين مدني.","answer":true,"explanation":"الشيك ورقة تجارية مطلقة بصرف النظر عن أطرافها أو سبب إصدارها.","topic":"الشيك"},
+{"id":116,"text":"يُعدّ إغلاق المتجر وهروب التاجر قرينة على التوقف عن دفع الديون.","answer":true,"explanation":"هذه التصرفات تُعدّ قرائن مادية على التوقف عن الدفع تُجيز طلب إشهار الإفلاس.","topic":"الإفلاس"},
+{"id":117,"text":"لا يجوز إثبات تاريخ الكمبيالة بالشهادة أو القرائن.","answer":false,"explanation":"يجوز إثبات صورية تاريخ الكمبيالة بكافة طرق الإثبات لأنه إثبات واقعة مادية.","topic":"الكمبيالة"},
+{"id":118,"text":"السند الإذني الصادر من مزارع لتسوية دين مدني لا يُعدّ عملاً تجارياً.","answer":false,"explanation":"في القانون التجاري الجديد جميع الأوراق التجارية أعمال تجارية مطلقة بصرف النظر عن الصادر منه.","topic":"السند الإذني"},
+{"id":119,"text":"الكمبيالة الواحدة قد تتضمن ضامناً احتياطياً لأكثر من موقع في آنٍ واحد.","answer":true,"explanation":"يجوز أن يصدر الضمان الاحتياطي لضمان أحد الملتزمين أو أكثر من واحد.","topic":"الكمبيالة"},
+{"id":120,"text":"المدير الذي يتجاوز صلاحياته في توقيع الكمبيالة يلتزم شخصياً بموجبها.","answer":true,"explanation":"وفق المادة 398 تجاري من وقّع بغير تفويض أو بتجاوز حدوده يلتزم شخصياً.","topic":"الكمبيالة"},
+{"id":121,"text":"الشيك الصادر بتاريخ مستقبلي يُصرف من البنك فقط في ذلك التاريخ.","answer":false,"explanation":"البنك يصرف الشيك عند تقديمه حتى قبل التاريخ المذكور ما لم يتلقَّ تعليمات بعدم الصرف.","topic":"الشيك"},
+{"id":122,"text":"الفاتورة الموقعة من المشتري تُعدّ ورقة تجارية إذا تضمنت تعهداً بالدفع في تاريخ معين.","answer":false,"explanation":"الفاتورة لا تُعدّ ورقة تجارية حتى لو وُقِّعت لأن التوقيع لا يعدو إقراراً بالدين.","topic":"الأوراق التجارية"},
+{"id":123,"text":"يجوز للحامل رجوعه الصرفي على الموقعين دون الحاجة لمطالبتهم جميعاً معاً.","answer":true,"explanation":"التضامن الصرفي يُجيز للحامل مطالبة أيهم شاء منفرداً أو مجتمعين بكامل المبلغ.","topic":"الكمبيالة"},
+{"id":124,"text":"الشيك المسطر تسطيراً عاماً يُدفع لأي بنك بصرف النظر عن اسمه.","answer":true,"explanation":"التسطير العام (خطان فارغان بلا اسم) يُجيز الصرف لأي بنك لأي عميل للبنك.","topic":"الشيك"},
+{"id":125,"text":"يُعدّ التوقف عن دفع ثلاثة ديون تجارية متعاقبة شرطاً ضرورياً لإشهار الإفلاس.","answer":false,"explanation":"لا يُشترط عدد محدد من الديون، بل التوقف عن دفع الديون التجارية بصفة عامة هو الشرط.","topic":"الإفلاس"},
+{"id":126,"text":"الدائنون أصحاب الرهن يستوفون ديونهم من ثمن المرهون قبل الدائنين العاديين في الإفلاس.","answer":true,"explanation":"الدائنون المرتهنون يتمتعون بحق أفضلية في استيفاء ديونهم قبل الدائنين العاديين.","topic":"الإفلاس"},
+{"id":127,"text":"تظهير الكمبيالة إلى المسحوب عليه القابل يُطفئها بالاندماج.","answer":false,"explanation":"بسبب الطابع المجرد للالتزام الصرفي لا ينقضي بالاندماج، ويستطيع القابل إعادة تداولها.","topic":"الكمبيالة"},
+{"id":128,"text":"حسن النية مفترض في الحامل ويقع على المدين عبء إثبات سوء نيته.","answer":true,"explanation":"هذا ما استقر عليه قضاء محكمة النقض المصرية في شأن قاعدة تطهير الدفوع.","topic":"الكمبيالة"},
+{"id":129,"text":"يجوز إثبات صورية التظهير بكافة وسائل الإثبات.","answer":true,"explanation":"الصورية واقعة مادية يجوز إثباتها بجميع الطرق المقررة في القانون.","topic":"الكمبيالة"},
+{"id":130,"text":"الكمبيالة التي يغيب عنها توقيع الساحب عديمة الأثر قانوناً.","answer":true,"explanation":"التوقيع هو البيان الجوهري الذي يُفصح عن إرادة الساحب، وبدونه لا توجد كمبيالة.","topic":"الكمبيالة"},
+{"id":131,"text":"مدد التقادم في الأوراق التجارية من النظام العام لا يجوز الاتفاق على تعديلها.","answer":true,"explanation":"مدد التقادم الصرفي قواعد آمرة حددها القانون ولا يجوز الاتفاق على تقصيرها أو تطويلها.","topic":"الأوراق التجارية"},
+{"id":132,"text":"الكمبيالة يجوز إصدارها بالأحرف الأجنبية إذا كان أطرافها أجانب.","answer":true,"explanation":"يجوز كتابة الكمبيالة بأي لغة، والمهم توافر البيانات الإلزامية المطلوبة قانوناً.","topic":"الكمبيالة"},
+{"id":133,"text":"قبول المسحوب عليه الجزئي يُجيز للحامل الرجوع قبل الاستحقاق للجزء غير المقبول.","answer":true,"explanation":"القبول الجزئي يُخوّل الحامل الرجوع المبكر على الملتزمين للجزء الذي رُفض قبوله.","topic":"الكمبيالة"},
+{"id":134,"text":"الشيك السياحي يتطلب توقيعاً مزدوجاً من حامله: عند الشراء وعند الصرف.","answer":true,"explanation":"هذا ما يُعزز أمان الشيك السياحي ويحمي حامله في حالة السرقة.","topic":"الشيك"},
+{"id":135,"text":"التظهير التأميني يُعدّ في حكم التظهير الناقل للملكية في حدود الدين المضمون.","answer":true,"explanation":"نصت المادة 399/2 تجاري على أن حماية الحامل في التظهير التأميني تكون في حدود دينه.","topic":"الكمبيالة"},
+{"id":136,"text":"الخصم المصرفي يمنح البنك الذي تلقى الكمبيالة صفة الحامل الشرعي.","answer":true,"explanation":"البنك الذي تلقى الكمبيالة بخصم وتلقى تظهيراً ناقلاً للملكية يُعدّ حاملاً شرعياً.","topic":"الكمبيالة"},
+{"id":137,"text":"يجوز الاحتجاج بعدم القبول في الكمبيالة المستحقة لدى الاطلاع.","answer":false,"explanation":"الكمبيالة المستحقة لدى الاطلاع لا تُقدَّم للقبول أصلاً، فلا مجال لاحتجاج عدم القبول.","topic":"الكمبيالة"},
+{"id":138,"text":"الالتزام الصرفي يُعدّ التزاماً تجارياً مستقلاً يخضع لأحكام خاصة مختلفة عن القانون المدني.","answer":true,"explanation":"قانون الصرف له أحكامه المستقلة التي تختلف جوهرياً عن قواعد القانون المدني.","topic":"الأوراق التجارية"},
+{"id":139,"text":"إنشاء الورقة التجارية وفاءً لدين سابق يُجدد هذا الدين ويُلغيه.","answer":false,"explanation":"إنشاء الورقة لا يُجدد الدين الأصلي ولا يُلغيه، بل ينشئ إلى جانبه التزاماً صرفياً جديداً.","topic":"الأوراق التجارية"},
+{"id":140,"text":"التضامن بين الموقعين على الكمبيالة يعني انقسام الدين بينهم بالتساوي.","answer":false,"explanation":"في التضامن الصرفي لا ينقسم الدين، بل يرجع من وفى على السابقين بكل ما دفعه.","topic":"الكمبيالة"},
+{"id":141,"text":"الكمبيالة أداة وفاء وأداة ائتمان في آنٍ واحد.","answer":true,"explanation":"الأوراق التجارية تؤدي وظيفتي الوفاء والائتمان معاً.","topic":"الأوراق التجارية"},
+{"id":142,"text":"الأوراق التجارية تتقادم بنفس مدة التقادم المدني العام وهي خمس عشرة سنة.","answer":false,"explanation":"مدد التقادم الصرفي أقصر بكثير: ثلاث سنوات أو سنة أو ستة أشهر حسب الدعوى والطرف.","topic":"الأوراق التجارية"},
+{"id":143,"text":"التظهير على بياض يُعدّ في حكم التظهير لحاملها.","answer":true,"explanation":"نصت المادة 392/3 تجاري على أن التظهير لحاملها يعتبر في حكم التظهير على بياض.","topic":"الكمبيالة"},
+{"id":144,"text":"الوكيل الذي يتجاوز حدود تفويضه في توقيع الكمبيالة لا يُلزَم شخصياً.","answer":false,"explanation":"من وقّع بتجاوز حدود صلاحياته يلتزم شخصياً في مواجهة الحامل وفق المادة 398 تجاري.","topic":"الكمبيالة"},
+{"id":145,"text":"الشيك المقيد للحساب لا يُدفع نقداً بل يُقيَّد في الحساب البنكي فقط.","answer":true,"explanation":"الشيك المقيد للحساب يُدفع بالقيد الحسابي فقط ولا يجوز صرفه نقداً.","topic":"الشيك"},
+{"id":146,"text":"المسحوب عليه في الكمبيالة يُعدّ طرفاً فيها بمجرد ذكر اسمه دون توقيع.","answer":false,"explanation":"المسحوب عليه لا يلتزم صرفياً إلا بتوقيعه بالقبول، قبل ذلك هو أجنبي عن الكمبيالة.","topic":"الكمبيالة"},
+{"id":147,"text":"الكمبيالة المسحوبة بلا مقابل وفاء صحيحة في مواجهة الحامل حسن النية.","answer":true,"explanation":"قاعدة تطهير الدفوع تحمي الحامل حسن النية حتى في حالة غياب مقابل الوفاء.","topic":"الكمبيالة"},
+{"id":148,"text":"الإشعار ببطلان الشيك يُجيز للبنك الامتناع عن صرفه بعد إخطار الساحب.","answer":true,"explanation":"إخطار الساحب للبنك بسرقة الشيك أو ضياعه يُجيز للبنك تعليق الصرف.","topic":"الشيك"},
+{"id":149,"text":"الشيك المستحق لدى الاطلاع يصرفه البنك فور تقديمه بصرف النظر عن تاريخه.","answer":true,"explanation":"الشيك أداة وفاء فورية والبنك يصرفه عند تقديمه متى توافرت الشروط القانونية.","topic":"الشيك"},
+{"id":150,"text":"يُعدّ الإفلاس نظاماً قانونياً مستقلاً عن الإعسار المدني.","answer":true,"explanation":"الإفلاس خاص بالتجار والإعسار بغيرهم، وكل منهما له أحكامه وإجراءاته المستقلة.","topic":"الإفلاس"},
+{"id":151,"text":"القبول الاحتياطي للكمبيالة يُعمَل فقط بعد احتجاج عدم القبول من المسحوب عليه الأصلي.","answer":true,"explanation":"القبول الاحتياطي يكون من شخص معيَّن مسبقاً ولا يُعمَل إلا عند رفض القبول الأصلي.","topic":"الكمبيالة"},
+{"id":152,"text":"يجوز للمظهر إليه في التظهير التوكيلي إعادة التظهير ناقلاً للملكية لشخص آخر.","answer":false,"explanation":"المظهر إليه التوكيلي وكيل لا مالك، ويقتصر حقه على تحصيل القيمة لا نقل الملكية.","topic":"الكمبيالة"},
+{"id":153,"text":"الكمبيالة التي صدرت بغير مشروع يجوز للمدين التمسك بعدم مشروعية سببها في مواجهة الحامل حسن النية.","answer":false,"explanation":"عدم مشروعية السبب دفع شخصي يُطهّره التظهير التام في مواجهة الحامل حسن النية.","topic":"الكمبيالة"},
+{"id":154,"text":"البنك الذي يرفض صرف شيك مغطى بلا مسوّغ يكون مسؤولاً أمام الساحب.","answer":true,"explanation":"البنك ملزم بالوفاء بقيمة الشيك عند توافر الرصيد الكافي، وإلا تعرض للمسؤولية.","topic":"الشيك"},
+{"id":155,"text":"يجوز الاتفاق على الإعفاء من ضمان المظهر في الكمبيالة.","answer":true,"explanation":"يجوز للمظهر أن يشترط إعفاءه من ضمان الوفاء وهو ما يُعرف بشرط عدم الضمان.","topic":"الكمبيالة"},
+{"id":156,"text":"الحامل الذي لم يُقدم الكمبيالة للوفاء في ميعادها يفقد حقه في الرجوع على القابل.","answer":false,"explanation":"التقصير في التقديم يُسقط الرجوع على الساحب والمظهرين لكن لا يُسقط الدعوى على القابل.","topic":"الكمبيالة"},
+{"id":157,"text":"اتفاق جماعة الدائنين مع المفلس على تخفيض الديون يُسمى الصلح.","answer":true,"explanation":"الصلح في الإفلاس اتفاق بين المفلس وأغلبية دائنيه على شروط سداد معدَّلة.","topic":"الإفلاس"},
+{"id":158,"text":"يُعدّ الشيك أداة ائتمان إذا صدر بتاريخ مستقبلي.","answer":false,"explanation":"الشيك يظل أداة وفاء بطبيعته حتى لو حمل تاريخاً مستقبلياً لا أداة ائتمان.","topic":"الشيك"},
+{"id":159,"text":"تحول الكمبيالة الباطلة إلى سند إذني يشترط توافر جميع شروط السند الإذني فيها.","answer":true,"explanation":"التحول مشروط باستيفاء الورقة لكامل شروط الورقة المتحوَّل إليها.","topic":"السند الإذني"},
+{"id":160,"text":"الدعوى المدنية بالدين الأصلي تتقادم بمدة التقادم المدني حتى بعد صدور الكمبيالة.","answer":true,"explanation":"الدين الأصلي والالتزام الصرفي قائمان معاً ولكل منهما مدة تقادم مستقلة.","topic":"الأوراق التجارية"},
+{"id":161,"text":"البنك يتحقق من هوية حامل الشيك قبل صرفه للحماية من السرقة.","answer":true,"explanation":"التحقق من الهوية إجراء أمني معتاد في البنوك لحماية أموال العملاء.","topic":"الشيك"},
+{"id":162,"text":"العلاقة بين الساحب والمستفيد في الكمبيالة تُسمى علاقة مقابل الوفاء.","answer":false,"explanation":"علاقة الساحب بالمستفيد تُسمى 'وصول القيمة'، أما 'مقابل الوفاء' فهو علاقة الساحب بالمسحوب عليه.","topic":"الكمبيالة"},
+{"id":163,"text":"يُشترط في الكمبيالة ذكر ميعاد الاستحقاق وإلا كانت باطلة.","answer":false,"explanation":"الكمبيالة الخالية من ميعاد الاستحقاق تُعتبر صحيحة ومستحقة لدى الاطلاع.","topic":"الكمبيالة"},
+{"id":164,"text":"يجوز للمدين في الكمبيالة التمسك بالتقاص إزاء الحامل حسن النية.","answer":false,"explanation":"التقاص المستند إلى علاقة شخصية مع المظهر دفع شخصي لا يُواجَه به الحامل حسن النية.","topic":"الكمبيالة"},
+{"id":165,"text":"يُعدّ المظهر التوكيلي وكيلاً عن المظهر ويستطيع رفع الدعوى باسمه مُظهِراً صفته التوكيلية.","answer":true,"explanation":"المظهر إليه التوكيلي يستطيع التقاضي باسمه طالما يوضح صفته كوكيل عن المالك.","topic":"الكمبيالة"},
+{"id":166,"text":"في حالة تعدد المستفيدين في الكمبيالة تُبرأ ذمة المدين بالوفاء لأحدهم فقط.","answer":false,"explanation":"عند تعدد المستفيدين يلتزم المدين بالوفاء لجميعهم ما لم يُنص على إجازة الوفاء لأحدهم.","topic":"الكمبيالة"},
+{"id":167,"text":"الإفلاس بالتقصير جريمة جنائية لكنها أخف عقوبةً من الإفلاس بالتدليس.","answer":true,"explanation":"كلاهما جريمة جنائية لكن الإفلاس بالتدليس أشد لاقترانه بالغش والاحتيال.","topic":"الإفلاس"},
+{"id":168,"text":"الشيك الذي لم يُقدَّم للصرف في الميعاد يفقد قيمته كدليل على الدين.","answer":false,"explanation":"انتهاء مدة التقديم يُسقط بعض الحقوق الصرفية لكن الشيك يظل دليلاً على وجود الدين.","topic":"الشيك"},
+{"id":169,"text":"يُعدّ السند الإذني عملاً تجارياً في القانون القديم فقط إذا صدر من تاجر.","answer":true,"explanation":"في القانون القديم كان السند الإذني تجارياً إذا صدر من تاجر أو لتسوية عملية تجارية.","topic":"السند الإذني"},
+{"id":170,"text":"الضمان الاحتياطي إذا صدر بغير تحديد من يضمنه يُعدّ ضماناً للساحب.","answer":true,"explanation":"هذا ما استقر عليه القانون والفقه عند الإبهام في الضمان الاحتياطي.","topic":"الكمبيالة"},
+{"id":171,"text":"الوارث الذي تلقى الكمبيالة عن طريق الإرث يستطيع رفع دعوى الصرف على الموقعين.","answer":true,"explanation":"الوارث يرث الحقوق الصرفية بما فيها دعاوى الصرف في مواجهة جميع الموقعين.","topic":"الكمبيالة"},
+{"id":172,"text":"يجوز سحب كمبيالة على شخص يقيم خارج مصر.","answer":true,"explanation":"الكمبيالة الدولية (السحب على شخص في الخارج) جائزة وتخضع لقواعد القانون الدولي الخاص.","topic":"الكمبيالة"},
+{"id":173,"text":"الكمبيالة تتقادم بمضي ثلاث سنوات من تاريخ إصدارها في جميع الأحوال.","answer":false,"explanation":"مدد التقادم متعددة ومختلفة: ثلاث سنوات للقابل، سنة للساحب والمظهرين، ست أشهر بين المظهرين.","topic":"الكمبيالة"},
+{"id":174,"text":"الشيك يُعدّ باطلاً إذا لم يُذكر فيه اسم البنك المسحوب عليه.","answer":true,"explanation":"اسم البنك المسحوب عليه بيان إلزامي في الشيك يُفقده صحته بغيابه.","topic":"الشيك"},
+{"id":175,"text":"الحامل الذي آل إليه الشيك بالإرث لا يستفيد من قاعدة تطهير الدفوع.","answer":true,"explanation":"الوارث لا يكتسب الحق بالتظهير فلا يُعدّ حاملاً شرعياً ولا يستفيد من تطهير الدفوع.","topic":"الشيك"},
+{"id":176,"text":"القابل للكمبيالة هو الأمين الأساسي بالوفاء بعد توقيعه.","answer":true,"explanation":"بعد القبول يصبح المسحوب عليه المدين الأصلي والأمين الرئيسي بالوفاء في ميعاد الاستحقاق.","topic":"الكمبيالة"},
+{"id":177,"text":"التضامن الصرفي يختلف عن التضامن المدني في أن الدين لا ينقسم بين الملتزمين.","answer":true,"explanation":"في التضامن الصرفي الدين لا ينقسم، وكل لاحق وفى يرجع على السابقين بكل ما دفعه.","topic":"الكمبيالة"},
+{"id":178,"text":"يجوز في الكمبيالة أن يكون الساحب والمسحوب عليه والمستفيد شخصاً واحداً.","answer":false,"explanation":"يجوز أن يكون الساحب هو المستفيد أو يسحب على نفسه، لكن الجمع بين الثلاثة في شخص واحد يُفقد الكمبيالة معناها.","topic":"الكمبيالة"},
+{"id":179,"text":"أوراق البنكنوت تختلف عن الأوراق التجارية من حيث الشكل والموضوع.","answer":true,"explanation":"أوراق النقد تصدر جملة بفئات متساوية ولا تتقادم بمضي ثلاث سنوات كالأوراق التجارية.","topic":"الأوراق التجارية"},
+{"id":180,"text":"تعدد الساحبين في كمبيالة واحدة يستلزم توقيعهم جميعاً عليها.","answer":true,"explanation":"إذا تعدد الساحبون وجب توقيع كل منهم على الكمبيالة أو توقيع ممثلهم القانوني.","topic":"الكمبيالة"},
+{"id":181,"text":"إفلاس الضامن الاحتياطي يُجيز للحامل الرجوع قبل ميعاد استحقاق الكمبيالة.","answer":true,"explanation":"إفلاس أي من الموقعين بمن فيهم الضامن الاحتياطي من أسباب الرجوع المبكر.","topic":"الكمبيالة"},
+{"id":182,"text":"يُشترط لصحة الكمبيالة أن يكون السند مكتوباً ومحرراً خطياً.","answer":true,"explanation":"الكتابة ركن شكلي منشئ للالتزام الصرفي لا يمكن الاستغناء عنها.","topic":"الكمبيالة"},
+{"id":183,"text":"الشيك المستقبلي الذي يحمل تاريخاً لاحقاً يُصرف فوراً عند تقديمه للبنك.","answer":true,"explanation":"البنك يصرف الشيك عند تقديمه متى كان الرصيد كافياً حتى قبل التاريخ المذكور.","topic":"الشيك"},
+{"id":184,"text":"قسائم كوبونات الأسهم لا تُعدّ أوراقاً تجارية لافتقارها شرط الكفاية الذاتية.","answer":true,"explanation":"هذه الكوبونات تشترط تقديم وثيقة الشراء للحصول على الربح مما يفقدها الكفاية الذاتية.","topic":"الأوراق التجارية"},
+{"id":185,"text":"شرط 'ليست لأمر' في الكمبيالة يمنع تداولها بالتظهير ويجعل نقلها بحوالة الحق.","answer":true,"explanation":"هذا الشرط يُخرج الكمبيالة من نطاق التداول الصرفي بالتظهير وفق المادة 391/2 تجاري.","topic":"الكمبيالة"},
+{"id":186,"text":"الدائن المرتهن في الإفلاس يُعدّ من فئة الدائنين العاديين.","answer":false,"explanation":"الدائن المرتهن يُعدّ من الدائنين الممتازين ويستوفي دينه قبل الدائنين العاديين.","topic":"الإفلاس"},
+{"id":187,"text":"شرط التظهير للرجوع على المظهرين يشترط أن يكون التظهير قبل انتهاء ميعاد الاحتجاج.","answer":true,"explanation":"التظهير اللاحق لانتهاء ميعاد الاحتجاج يرتب آثار الحوالة المدنية لا التظهير الصرفي.","topic":"الكمبيالة"},
+{"id":188,"text":"الاحتجاج إجراء اختياري يلجأ إليه الحامل إذا شاء الرجوع على الموقعين.","answer":false,"explanation":"الاحتجاج إجراء لازم لممارسة حق الرجوع الصرفي إلا إذا وُجد شرط الرجوع بلا مصاريف.","topic":"الكمبيالة"},
+{"id":189,"text":"يستطيع المفلس إبرام عقود جديدة بعد صدور حكم إشهار إفلاسه.","answer":false,"explanation":"بعد الحكم يُغَل يد المفلس عن التصرفات المالية والعقود المتعلقة بأمواله.","topic":"الإفلاس"},
+{"id":190,"text":"التظهير التوكيلي يُعامَل المدين معه كما لو كان يتعامل مباشرة مع المظهر المالك.","answer":true,"explanation":"يجوز للمدين التمسك بكل الدفوع التي كانت له ضد المظهر في مواجهة المظهر إليه التوكيلي.","topic":"الكمبيالة"},
+{"id":191,"text":"يُعتبر سند الشحن البحري من قبيل الأوراق التجارية لأنه قابل للتداول.","answer":false,"explanation":"سند الشحن لا يُعدّ ورقة تجارية لأنه يمثل بضاعة لا مبلغاً نقدياً محدداً مستحق الأداء.","topic":"الأوراق التجارية"},
+{"id":192,"text":"المحرر في السند الإذني هو المدين الذي يتعهد بالدفع.","answer":true,"explanation":"المحرر في السند الإذني هو الملتزم بالدفع والمستفيد هو الدائن المستحق للمبلغ.","topic":"السند الإذني"},
+{"id":193,"text":"التظهير لا يشترط فيه ذكر تاريخ محدد لصحته.","answer":true,"explanation":"التاريخ ليس من البيانات الإلزامية في التظهير وإن كان مهماً لتحديد التسلسل الزمني.","topic":"الكمبيالة"},
+{"id":194,"text":"المظهر يُعفى من الضمان تجاه الحامل إذا اشترط ذلك في التظهير.","answer":true,"explanation":"يجوز للمظهر إدراج شرط إعفائه من الضمان (شرط عدم الضمان) في التظهير.","topic":"الكمبيالة"},
+{"id":195,"text":"يحق للحامل مطالبة المظهرين مباشرةً دون الحاجة لمطالبة القابل أولاً.","answer":true,"explanation":"التضامن الصرفي يُجيز للحامل الرجوع على أي من الموقعين مباشرة دون ترتيب.","topic":"الكمبيالة"},
+{"id":196,"text":"يُعدّ التوقيع بالختم وحده كافياً في الكمبيالة دون حاجة لشهادة شهود.","answer":false,"explanation":"نصت المادة 548/2 تجاري على أن التوقيع بالختم يستلزم شهادة شاهدين.","topic":"الكمبيالة"},
+{"id":197,"text":"الشيك الصادر على بنك أجنبي في الخارج يخضع لأحكام قانون محل إصداره.","answer":true,"explanation":"الشيكات ذات الطابع الدولي تخضع لأحكام التنازع في القانون الدولي الخاص.","topic":"الشيك"},
+{"id":198,"text":"المسحوب عليه القابل الذي وفى الكمبيالة يستطيع الرجوع على جميع المظهرين.","answer":false,"explanation":"المسحوب عليه القابل إذا وفى يرجع على الساحب فقط لأنه المدين الأصلي في علاقة مقابل الوفاء.","topic":"الكمبيالة"},
+{"id":199,"text":"تقادم الدعوى الصرفية بالتقادم الصرفي لا يُسقط دعوى الإثراء بلا سبب.","answer":true,"explanation":"دعوى الإثراء بلا سبب مستقلة عن الدعوى الصرفية وتبقى بعد انقضائها بالتقادم.","topic":"الأوراق التجارية"},
+{"id":200,"text":"يجوز كتابة الكمبيالة على أي ورقة حتى لو لم تكن ورقة خاصة بذلك.","answer":true,"explanation":"لا يُشترط في الكمبيالة نموذج مطبوع معين، بل تصح على أي ورقة متى توافرت البيانات الإلزامية.","topic":"الكمبيالة"},
+{"id":201,"text":"الكمبيالة تُعدّ صحيحة وإن كانت مكتوبة بالقلم الرصاص.","answer":false,"explanation":"الكتابة بالقلم الرصاص تُعرّض الكمبيالة للتزوير وقد تُرفض من البنوك لذلك.","topic":"الكمبيالة"},
+{"id":202,"text":"الشيك الصادر دون تاريخ يُعدّ باطلاً.","answer":true,"explanation":"التاريخ بيان إلزامي في الشيك وغيابه يُثير مشكلات قانونية تتعلق بصحته.","topic":"الشيك"},
+{"id":203,"text":"يجوز للمفلس إبرام عقود شخصية كعقود العمل بعد صدور حكم الإفلاس.","answer":true,"explanation":"غل يد المفلس يقتصر على الأمور المالية، وتصرفاته الشخصية كعقود العمل تبقى صحيحة.","topic":"الإفلاس"},
+{"id":204,"text":"مدة التقادم في دعوى المظهر على المظهر السابق ستة أشهر من يوم الوفاء.","answer":true,"explanation":"هذه أقصر مدة تقادم صرفي في الكمبيالة وتخص علاقة المظهرين بعضهم.","topic":"الكمبيالة"},
+{"id":205,"text":"القانون التجاري الجديد خصص للكمبيالة من المادة 397 إلى المادة 467.","answer":true,"explanation":"هذا النطاق التشريعي المخصص للكمبيالة في القانون رقم 17 لسنة 1999.","topic":"الكمبيالة"},
+{"id":206,"text":"انتقال الكمبيالة بالإرث يمنح الوارث حق الرجوع على الموقعين بكافة دعاوى الصرف.","answer":true,"explanation":"الوارث يرث الحقوق الصرفية وجميع دعاوى الصرف المقررة لمورثه.","topic":"الكمبيالة"},
+{"id":207,"text":"يجوز للمسحوب عليه إلغاء قبوله بعد توقيعه عليه.","answer":false,"explanation":"القبول بعد توقيعه على الكمبيالة وتسليمها لا يجوز التراجع عنه ويُلزِم القابل بالوفاء.","topic":"الكمبيالة"},
+{"id":208,"text":"وفاة الساحب قبل تقديم الشيك لا تُعلّق صرفه.","answer":true,"explanation":"وفاة الساحب لا تُعلّق البنك عن صرف الشيك بتاريخ تقديمه متى توافرت الشروط.","topic":"الشيك"},
+{"id":209,"text":"التظهير التأميني يُعدّ رهناً على الكمبيالة لضمان دين المظهر إليه.","answer":true,"explanation":"التظهير التأميني رهن ورقة تجارية يضمن فيه المظهر دين المظهر إليه.","topic":"الكمبيالة"},
+{"id":210,"text":"لا يجوز رجوع المسحوب عليه القابل الذي وفى على المظهرين.","answer":true,"explanation":"المسحوب عليه القابل الذي وفى يرجع على الساحب وحده لا على المظهرين.","topic":"الكمبيالة"},
+{"id":211,"text":"الكمبيالة المسحوبة على الساحب نفسه أي سحب ذاتي جائز قانوناً.","answer":true,"explanation":"أجازت المادة 381/2 تجاري أن يكون الساحب هو المسحوب عليه في آنٍ واحد.","topic":"الكمبيالة"},
+{"id":212,"text":"الشيك المسطر قابل لمحو التسطير واستخدامه كشيك عادي.","answer":false,"explanation":"التسطير لا يمكن إلغاؤه بالمحو، ويُعتبر جزءاً دائماً من الشيك لا يُمسح أثره.","topic":"الشيك"},
+{"id":213,"text":"للحامل حق الرجوع الصرفي على جميع الملتزمين بالكمبيالة منفردين أو مجتمعين.","answer":true,"explanation":"نص القانون صراحة على هذا الحق باعتباره نتيجة مباشرة للتضامن الصرفي.","topic":"الكمبيالة"},
+{"id":214,"text":"صدور حكم الإفلاس يوقف سريان الملاحقات الفردية للدائنين ضد المفلس.","answer":true,"explanation":"الحكم يحيل جميع الدائنين إلى إجراءات الإفلاس الجماعية ويوقف الدعاوى الفردية.","topic":"الإفلاس"},
+{"id":215,"text":"الوفاء الجزئي بالكمبيالة يُعفي الملتزمين من المسؤولية بالجزء المدفوع.","answer":true,"explanation":"الجزء المدفوع من الكمبيالة يُبرئ جميع الموقعين بقدره ويبقى الرجوع للباقي.","topic":"الكمبيالة"},
+{"id":216,"text":"السند الإذني يجوز فيه القبول من شخص ثالث غير المحرر.","answer":false,"explanation":"لا وجود للقبول في السند الإذني لأن المحرر هو نفسه المدين الأصلي الملتزم بالدفع.","topic":"السند الإذني"},
+{"id":217,"text":"حسن النية في الكمبيالة يُقاس وقت تلقي الورقة لا بعده.","answer":true,"explanation":"العبرة بحسن النية وقت تلقي الورقة، فالعلم اللاحق لا يُسقط الحق المكتسب.","topic":"الكمبيالة"},
+{"id":218,"text":"يُعدّ التظهير الوارد على ظهر ورقة منفصلة ملصقة بالكمبيالة صحيحاً.","answer":true,"explanation":"الوصلة الملصقة بالكمبيالة تُعامَل معاملة جزء منها، والتظهير عليها صحيح.","topic":"الكمبيالة"},
+{"id":219,"text":"التقدم بديون الكمبيالات في إجراءات الإفلاس يقطع تقادمها الصرفي.","answer":true,"explanation":"التقدم بالطلب في إجراءات الإفلاس يُعدّ مطالبة قانونية تقطع التقادم.","topic":"الإفلاس"},
+{"id":220,"text":"الشيك يُعدّ عملاً تجارياً مطلقاً كالكمبيالة في ظل القانون التجاري الجديد.","answer":true,"explanation":"نصت المادة 387 تجاري الجديد على اعتبار الأوراق التجارية جميعها أعمالاً تجارية مطلقة.","topic":"الشيك"},
+{"id":221,"text":"يُعدّ الحامل الذي يثبت تسلسل تظهيرات غير منقطعة حاملاً شرعياً حتى لو كان آخرها على بياض.","answer":true,"explanation":"نصت المادة 396/1 تجاري على هذه القاعدة في تحديد الحامل الشرعي للكمبيالة.","topic":"الكمبيالة"},
+{"id":222,"text":"تلتزم المحكمة بمنح المدين مهلة للوفاء إذا أثبت عسره في الدعاوى الصرفية.","answer":false,"explanation":"الدعاوى الصرفية لا تُقبل فيها طلبات المهلة القضائية لأن الالتزام الصرفي لا يقبل التأجيل.","topic":"الكمبيالة"},
+{"id":223,"text":"يُشترط في التظهير أن يُذكر فيه عوض التظهير (سبب انتقال الورقة).","answer":false,"explanation":"لا يُشترط ذكر عوض التظهير، والتظهير صحيح حتى دون ذكر سببه.","topic":"الكمبيالة"},
+{"id":224,"text":"يجوز للمسحوب عليه القابل في الكمبيالة أن يعود ويلغي قبوله ما دامت الكمبيالة في يد الحامل الأول.","answer":false,"explanation":"لا يجوز إلغاء القبول بعد توقيعه وتسليم الكمبيالة لأي شخص.","topic":"الكمبيالة"},
+{"id":225,"text":"الكمبيالة تقوم مقام النقود في المعاملات وتُعفي من استخدام النقود الفعلية.","answer":true,"explanation":"هذه هي الوظيفة الاقتصادية الأساسية للأوراق التجارية في المعاملات التجارية.","topic":"الأوراق التجارية"},
+{"id":226,"text":"مبدأ تطهير الدفوع مطلق ويسري حتى في مواجهة الحامل سيئ النية.","answer":false,"explanation":"مبدأ تطهير الدفوع مقيد بحسن النية، فالحامل سيئ النية لا يستفيد منه.","topic":"الكمبيالة"},
+{"id":227,"text":"يجوز إثبات عيوب الإرادة في الكمبيالة (تدليس وإكراه) في مواجهة الحامل حسن النية.","answer":false,"explanation":"عيوب الإرادة دفوع شخصية تُطهّرها التظهيرات ولا يجوز التمسك بها أمام الحامل حسن النية.","topic":"الكمبيالة"},
+{"id":228,"text":"الوفاء الجزئي من المسحوب عليه يلزم الحامل بقبوله.","answer":true,"explanation":"قانون الصرف يُلزم الحامل بقبول الوفاء الجزئي مع حقه في تحرير احتجاج للباقي.","topic":"الكمبيالة"},
+{"id":229,"text":"الكمبيالة التي تحوي مواعيد استحقاق متعددة تُعدّ باطلة بالكامل.","answer":true,"explanation":"مخالفة مبدأ وحدة الاستحقاق يُبطل الكمبيالة وفق المادة 412/2 تجاري.","topic":"الكمبيالة"},
+{"id":230,"text":"يُعتبر الالتزام الصرفي التزاماً تجارياً ولو صدر بين غير تجار.","answer":true,"explanation":"الأوراق التجارية أعمال تجارية مطلقة بصرف النظر عن صفة الموقعين.","topic":"الأوراق التجارية"},
+{"id":231,"text":"رجوع الحامل على المظهرين لا يستلزم اتباع ترتيب معين.","answer":true,"explanation":"التضامن الصرفي يُجيز الرجوع على أي من المظهرين مباشرة دون اتباع أي ترتيب.","topic":"الكمبيالة"},
+{"id":232,"text":"انقضاء التقادم الصرفي يمنع الحامل من المطالبة بأي حق على الإطلاق.","answer":false,"explanation":"حتى بعد التقادم يبقى للحامل دعوى الإثراء بلا سبب ودعوى الدين الأصلي.","topic":"الأوراق التجارية"},
+{"id":233,"text":"اشتراط القانون لكلمة 'كمبيالة' في متن الصك هدفه تنبيه الموقعين لطبيعة التزاماتهم.","answer":true,"explanation":"هذا الشرط يُميّز الكمبيالة عن غيرها وينبه الموقعين إلى طبيعة التزاماتهم الصرفية.","topic":"الكمبيالة"},
+{"id":234,"text":"يجوز لأمين التفليسة قبول الكمبيالات الواردة للمفلس دون حاجة لإذن قضائي.","answer":true,"explanation":"القانون أعطى أمين التفليسة صلاحيات واسعة في إدارة أموال التفليسة.","topic":"الإفلاس"},
+{"id":235,"text":"المفلس يحتفظ بحق التقاضي في الأمور الشخصية غير المالية.","answer":true,"explanation":"غل يد المفلس يقتصر على الأمور المالية فقط ولا يشمل أهليته الشخصية.","topic":"الإفلاس"},
+{"id":236,"text":"يُعتبر تسليم الكمبيالة وفاءً نهائياً للدين دون الحاجة لقبضها فعلاً.","answer":false,"explanation":"تسليم الكمبيالة وحده لا يُعدّ وفاءً كاملاً، بل يكون الوفاء نهائياً عند قبض قيمتها فعلاً.","topic":"الأوراق التجارية"},
+{"id":237,"text":"يجوز لحامل الكمبيالة المطالبة بفوائد التأخير حتى بعد سقوط الدعوى الصرفية بالتقادم.","answer":false,"explanation":"بسقوط الدعوى الصرفية بالتقادم تسقط المطالبة بفوائد التأخير المستندة إلى الالتزام الصرفي.","topic":"الكمبيالة"},
+{"id":238,"text":"في حالة التظهير التأميني لا تنقطع سلسلة التظهيرات.","answer":true,"explanation":"التظهير التأميني يدخل ضمن سلسلة التظهيرات ولا يُقطعها بل يظل الحق قائماً.","topic":"الكمبيالة"},
+{"id":239,"text":"الكمبيالة المصدرة بسبب غير مشروع كالقمار باطلة في مواجهة جميع الحاملين.","answer":false,"explanation":"البطلان لعدم مشروعية السبب يُحتج به فقط على المستفيد والحامل سيئ النية، لا حسن النية.","topic":"الكمبيالة"},
+{"id":240,"text":"التظهير على الشيك لا يُرتّب التضامن بين الموقعين كما في الكمبيالة.","answer":false,"explanation":"تسري أحكام التظهير والتضامن الصرفي على الشيك كما تسري على الكمبيالة.","topic":"الشيك"},
+{"id":241,"text":"الكمبيالة التي فقدت شروطها الشكلية تبقى سنداً مدنياً إذا توافر توقيع الملتزم والمبلغ والمستفيد.","answer":true,"explanation":"الورقة الفاقدة لشروط الكمبيالة قد تُعدّ سنداً مدنياً إذا توافرت فيها الحد الأدنى من البيانات.","topic":"الأوراق التجارية"},
+{"id":242,"text":"يُعدّ الإشهار المبكر للإفلاس قبل ميعاد الاستحقاق سبباً للرجوع الصرفي.","answer":true,"explanation":"إفلاس الساحب أو المسحوب عليه قبل الاستحقاق يُجيز للحامل الرجوع المبكر.","topic":"الكمبيالة"},
+{"id":243,"text":"الحامل الذي يثبت له سوء نية المظهر السابق يجوز له التمسك بكل الدفوع.","answer":false,"explanation":"السوء النية ينفي حماية الحامل، والمدين يستطيع مواجهة الحامل سيئ النية بالدفوع الشخصية.","topic":"الكمبيالة"},
+{"id":244,"text":"الشيك اللاحق التاريخ يُعدّ ورقة تجارية صحيحة رغم وجود التاريخ المستقبلي.","answer":true,"explanation":"الشيك المستقبلي جائز قانوناً وإن كان يُفقد الشيك صفته كأداة وفاء فورية.","topic":"الشيك"},
+{"id":245,"text":"البنك ليس مُلزَماً بالتحقق من صحة التظهيرات الواردة على الشيك.","answer":false,"explanation":"البنك ملزم بالتحقق من سلسلة التظهيرات والتأكد من أن الحامل هو الحامل الشرعي.","topic":"الشيك"},
+{"id":246,"text":"يُعتبر الموقع على الكمبيالة ضامناً للموقعين اللاحقين ومضموناً من السابقين.","answer":true,"explanation":"كل موقع في الكمبيالة يضمن الوفاء للحامل وللموقعين اللاحقين ويُضمَن من الموقعين السابقين.","topic":"الكمبيالة"},
+{"id":247,"text":"القانون التجاري الجديد رقم 17 لسنة 1999 ألغى المجموعة التجارية الصادرة سنة 1883.","answer":true,"explanation":"القانون الجديد حلّ محل القانون القديم وألغى المواد المتعلقة بالأوراق التجارية فيه.","topic":"الأوراق التجارية"},
+{"id":248,"text":"الكمبيالة التي تتضمن أكثر من ميعاد استحقاق تصح كسندات إذنية متعددة.","answer":false,"explanation":"لا يجوز تجزئة الكمبيالة إلى سندات متعددة بهذه الطريقة، فإما أن تصح كاملة أو تبطل.","topic":"الكمبيالة"},
+{"id":249,"text":"وفاة المفلس لا تُوقف إجراءات التفليسة وتستمر في مواجهة تركته.","answer":true,"explanation":"وفاة المفلس لا تُوقف إجراءات التفليسة وتستمر في مواجهة تركته لحماية حقوق الدائنين.","topic":"الإفلاس"},
+{"id":250,"text":"يُعتبر الشيك المرتجع (المرفوض من البنك) سنداً تنفيذياً مباشراً.","answer":false,"explanation":"الشيك المرتجع ليس سنداً تنفيذياً بذاته بل يحتاج لحكم قضائي للتنفيذ به.","topic":"الشيك"},
+{"id":251,"text":"يُشترط في التظهير التوكيلي أن يتضمن عبارة تدل على التوكيل كـ'للقيمة للتحصيل'.","answer":true,"explanation":"يجب أن يتضمن التظهير التوكيلي عبارة دالة على التوكيل لتمييزه عن التظهير الناقل للملكية.","topic":"الكمبيالة"},
+{"id":252,"text":"الأمر الصادر في الكمبيالة يجوز أن يكون معلقاً على شرط.","answer":false,"explanation":"يُشترط أن يكون الأمر بالدفع في الكمبيالة غير معلق على شرط كي تبقى صحيحة.","topic":"الكمبيالة"},
+{"id":253,"text":"يُعدّ الحامل الذي تلقى الكمبيالة بقصد الإضرار بالمدين حاملاً سيئ النية.","answer":true,"explanation":"قصد الإضرار بالمدين هو المعيار القانوني لسوء النية في قانون الصرف.","topic":"الكمبيالة"},
+{"id":254,"text":"لا تُعدّ بطاقات الوفاء (كريدت كارد) من قبيل الأوراق التجارية.","answer":true,"explanation":"بطاقات الوفاء لا تُعدّ أوراقاً تجارية لأنها تصدر باسم حاملها ولا تستوفي شروط الأوراق التجارية.","topic":"الأوراق التجارية"},
+{"id":255,"text":"يجوز للحامل حسن النية مطالبة الضامن الاحتياطي بكامل قيمة الكمبيالة.","answer":true,"explanation":"الضامن الاحتياطي ملتزم بنفس قدر التزام من ضمنه في مواجهة الحامل حسن النية.","topic":"الكمبيالة"},
+{"id":256,"text":"اشتراط ذكر كلمة 'سند إذني' في متن الصك شرط جوهري لصحته كورقة تجارية.","answer":true,"explanation":"ذكر مسمى الورقة التجارية في متنها شرط إلزامي كما هو الحال في الكمبيالة.","topic":"السند الإذني"},
+{"id":257,"text":"يجوز للبنك الامتناع عن صرف الشيك إذا تبيّن أن توقيع الساحب لا يطابق النموذج المودع لديه.","answer":true,"explanation":"مطابقة التوقيع ضمانة أمنية أساسية يحق للبنك الاستناد إليها لرفض الصرف.","topic":"الشيك"},
+{"id":258,"text":"يُعدّ التظهير الجزئي على نصف مبلغ الكمبيالة باطلاً.","answer":true,"explanation":"التظهير الجزئي باطل بنص القانون، يجب أن يرد على المبلغ كاملاً لا جزء منه.","topic":"الكمبيالة"},
+{"id":259,"text":"في حال الإفلاس يوقف انقضاء الآجال الممنوحة للمدين بموجب العقود السابقة.","answer":true,"explanation":"صدور حكم الإفلاس يُوقف الآجال ويجعل الديون المؤجلة واجبة الأداء فوراً.","topic":"الإفلاس"},
+{"id":260,"text":"يجوز للساحب تحديد مدة قصيرة لتقديم الكمبيالة المستحقة لدى الاطلاع.","answer":true,"explanation":"يستطيع الساحب تقصير أو تمديد مدة التقديم عن المدة القانونية (سنة) باشتراط ذلك في الكمبيالة.","topic":"الكمبيالة"},
+{"id":261,"text":"السند الإذني الذي لا يتضمن تعهداً بالدفع لا يُعدّ ورقة تجارية.","answer":true,"explanation":"التعهد بالدفع هو الركيزة الأساسية للسند الإذني وغيابه يُفقده صفته كورقة تجارية.","topic":"السند الإذني"},
+{"id":262,"text":"الشيك لا يجوز صرفه بعد مرور ستة أشهر من تاريخ إصداره.","answer":false,"explanation":"انتهاء مدة التقديم (6 أشهر) يُسقط بعض الحقوق الصرفية لكن لا يمنع صرف الشيك مطلقاً.","topic":"الشيك"},
+{"id":263,"text":"الحامل حسن النية للسند الإذني يستفيد من قاعدة تطهير الدفوع كما في الكمبيالة.","answer":true,"explanation":"تسري قاعدة تطهير الدفوع على السند الإذني كما تسري على الكمبيالة.","topic":"السند الإذني"},
+{"id":264,"text":"الكمبيالة الباطلة ككمبيالة صالحة دائماً لأن تُعدّ سنداً إذنياً.","answer":false,"explanation":"التحول مشروط بتوافر جميع شروط السند الإذني في الورقة الباطلة ككمبيالة.","topic":"الكمبيالة"},
+{"id":265,"text":"العقوبة الجنائية على إصدار شيك بدون رصيد تسقط إذا وفّى الساحب قيمته قبل رفع الدعوى.","answer":true,"explanation":"الوفاء بقيمة الشيك قبل رفع الدعوى قد يُعفي من العقوبة وفق الشروط المقررة قانوناً.","topic":"الشيك"},
+{"id":266,"text":"الكمبيالة تُعدّ عملاً تجارياً بطبيعتها (شكلياً) في القانون التجاري الجديد.","answer":true,"explanation":"المادة 387 تجاري جديد اعتبرت الكمبيالة عملاً تجارياً مطلقاً بصرف النظر عن أي اعتبار آخر.","topic":"الكمبيالة"},
+{"id":267,"text":"يجوز إصدار الشيك بتاريخ سابق للتاريخ الفعلي للإصدار.","answer":true,"explanation":"تأريخ الشيك بتاريخ سابق جائز قانوناً وإن كان يُثير مشكلات عملية.","topic":"الشيك"},
+{"id":268,"text":"الالتزام الصرفي يُعدّ التزاماً مدنياً تجارياً مختلطاً.","answer":false,"explanation":"الالتزام الصرفي التزام تجاري بامتياز يخضع لأحكام قانون الصرف الخاصة.","topic":"الأوراق التجارية"},
+{"id":269,"text":"يُعدّ المسحوب عليه الذي قبل الكمبيالة المدين الأصلي والأمين الرئيسي بالوفاء.","answer":true,"explanation":"بالقبول يصبح المسحوب عليه هو المدين الرئيسي وتنقلب طبيعة علاقته بالكمبيالة.","topic":"الكمبيالة"},
+{"id":270,"text":"التوقف عن الدفع الناتج عن أزمة مالية طارئة ومؤقتة يُعدّ إفلاساً.","answer":false,"explanation":"التوقف المؤقت الاستثنائي لا يُعدّ إفلاساً، بل يتطلب الإفلاس توقفاً فعلياً ومستمراً.","topic":"الإفلاس"},
+{"id":271,"text":"يستطيع من أوفى الكمبيالة من الموقعين المطالبة بفوائد التأخير من تاريخ وفائه.","answer":true,"explanation":"من وفى من الموقعين يحق له المطالبة بالمبلغ مع الفوائد من تاريخ وفائه لأسباب قانونية.","topic":"الكمبيالة"},
+{"id":272,"text":"يجوز للمظهر اشتراط إعفائه من ضمان الوفاء بكتابة عبارة 'دون ضمان' في التظهير.","answer":true,"explanation":"شرط عدم الضمان في التظهير صحيح وينتج أثره في تحديد التزامات المظهر.","topic":"الكمبيالة"},
+{"id":273,"text":"الضمان الاحتياطي لا يجوز أن يُدلى به من أحد الموقعين الأصليين على الكمبيالة.","answer":false,"explanation":"يجوز أن يكون الضامن الاحتياطي أحد الموقعين الأصليين على الكمبيالة.","topic":"الكمبيالة"},
+{"id":274,"text":"يُعدّ إشهار الإفلاس نهاية للأهلية التجارية للمفلس نهائياً.","answer":false,"explanation":"الإفلاس يُقيّد الأهلية التجارية مؤقتاً وتعود كاملة بعد إعادة الاعتبار.","topic":"الإفلاس"},
+{"id":275,"text":"التظهير المكتوب على وجه الكمبيالة بدلاً من ظهرها صحيح.","answer":true,"explanation":"لا يُشترط كتابة التظهير على ظهر الكمبيالة تحديداً، يجوز على الوجه أو الظهر أو الوصلة.","topic":"الكمبيالة"},
+{"id":276,"text":"انقضاء الإفلاس يُنهي آثار حكمه تلقائياً بمجرد انتهاء إجراءات التوزيع.","answer":false,"explanation":"آثار الإفلاس تستمر حتى إعادة الاعتبار القانونية للمفلس وفق الإجراءات المحددة.","topic":"الإفلاس"},
+{"id":277,"text":"الوصلة الملصقة بالكمبيالة تُعدّ جزءاً منها ويجب ربطها بها بتظهير يمتد من آخر الكمبيالة.","answer":true,"explanation":"المظهر الأول يكتب تظهيره بين الكمبيالة وأول الوصلة لاستمرار سلسلة التظهيرات.","topic":"الكمبيالة"},
+{"id":278,"text":"يُعدّ الحامل حسن النية مسؤولاً عن الأفعال غير المشروعة للمظهر السابق.","answer":false,"explanation":"الحامل حسن النية لا يُسأل عن أفعال المظهر السابق وهذا من أهم مبادئ قانون الصرف.","topic":"الكمبيالة"},
+{"id":279,"text":"المسحوب عليه القابل يلتزم بدفع قيمة الكمبيالة عند الاستحقاق حتى لو لم يوجد مقابل وفاء.","answer":true,"explanation":"الالتزام الصرفي للقابل مستقل عن مقابل الوفاء في مواجهة الحامل حسن النية.","topic":"الكمبيالة"},
+{"id":280,"text":"تقادم دعوى الرجوع بين المظهرين ست أشهر من يوم رفع الدعوى عليهم.","answer":true,"explanation":"هذه هي إحدى الصياغتين للتقادم بين المظهرين: من يوم الوفاء أو من يوم رفع الدعوى.","topic":"الكمبيالة"},
+{"id":281,"text":"إذا وُجد في الكمبيالة شرط يخالف القانون الآمر يبطل الشرط وحده دون الكمبيالة.","answer":true,"explanation":"الشروط المخالفة للقواعد الآمرة في قانون الصرف تُعتبر كأن لم تكن دون بطلان الكمبيالة.","topic":"الكمبيالة"},
+{"id":282,"text":"الحامل الذي تلقى الكمبيالة بالتظهير التوكيلي يستطيع إعادة تظهيرها ناقلاً للملكية.","answer":false,"explanation":"المظهر إليه التوكيلي وكيل لا مالك، ولا يستطيع نقل ملكية لا يملكها.","topic":"الكمبيالة"},
+{"id":283,"text":"التضامن في الكمبيالة يعني أن الدين لا ينقسم على الموقعين في علاقتهم مع الحامل.","answer":true,"explanation":"هذه خاصية التضامن الصرفي التي تمنح الحامل حق الرجوع الكامل على أي موقع.","topic":"الكمبيالة"},
+{"id":284,"text":"يجوز للكمبيالة أن تكون مستحقة الوفاء في بلدان مختلفة لمستفيدين مختلفين.","answer":false,"explanation":"الكمبيالة تتضمن التزاماً واحداً للوفاء في مكان واحد وتاريخ واحد.","topic":"الكمبيالة"},
+{"id":285,"text":"إفلاس المسحوب عليه قبل القبول يُجيز للحامل الرجوع المبكر على الساحب.","answer":true,"explanation":"إفلاس المسحوب عليه قبل القبول من أسباب الرجوع الصرفي قبل الاستحقاق.","topic":"الكمبيالة"},
+{"id":286,"text":"يستطيع المدين في الكمبيالة التمسك بانعدام السبب في مواجهة الحامل حسن النية.","answer":false,"explanation":"انعدام السبب دفع شخصي تُطهّره التظهيرات ولا يُحتج به أمام الحامل حسن النية.","topic":"الكمبيالة"},
+{"id":287,"text":"يُعدّ الشيك الذي يحمل أكثر من توقيع للساحب صحيحاً.","answer":false,"explanation":"الشيك يكتفي بتوقيع واحد للساحب، والتوقيعات الزائدة تُثير الشك في صحة الشيك.","topic":"الشيك"},
+{"id":288,"text":"الإفلاس بالتقصير لا يُعدّ جريمة جنائية بل مجرد خطأ مدني.","answer":false,"explanation":"الإفلاس بالتقصير جريمة جنائية أيضاً وإن كانت أخف عقوبةً من الإفلاس بالتدليس.","topic":"الإفلاس"},
+{"id":289,"text":"يلتزم الضامن الاحتياطي بنفس مقدار التزام من ضمنه في مواجهة الحامل.","answer":true,"explanation":"الضامن الاحتياطي يلتزم بنفس القدر الذي يلتزم به الشخص المضمون.","topic":"الكمبيالة"},
+{"id":290,"text":"الشيك اللاحق التاريخ يجوز للبنك رفض صرفه حتى يحل التاريخ المذكور.","answer":false,"explanation":"البنك يصرف الشيك عند تقديمه حتى قبل تاريخه المذكور ما لم يصدر أمر بعدم الصرف.","topic":"الشيك"},
+{"id":291,"text":"يجوز للمظهر في الشيك اشتراط إعفائه من ضمان الوفاء.","answer":true,"explanation":"شرط عدم الضمان جائز في تظهير الشيك كما هو جائز في الكمبيالة.","topic":"الشيك"},
+{"id":292,"text":"يُعتبر الشيك المُعدَّل بشطب أحد بياناته باطلاً بالكامل.","answer":false,"explanation":"التعديل قد يُسقط الشرط المشطوب فحسب، والحكم يختلف حسب طبيعة البيان المشطوب.","topic":"الشيك"},
+{"id":293,"text":"تقادم دعوى الرجوع في الشيك على المظهرين ست أشهر من انتهاء مدة التقديم.","answer":true,"explanation":"هذه هي مدة تقادم دعوى الرجوع على المظهرين في الشيك.","topic":"الشيك"},
+{"id":294,"text":"اشتراط الساحب في الكمبيالة تقديمها للقبول ضمن مدة معينة يُلزم الحامل باتباعه.","answer":true,"explanation":"شرط الساحب المتعلق بتقديم الكمبيالة للقبول مُلزِم للحامل وفق القانون.","topic":"الكمبيالة"},
+{"id":295,"text":"الكمبيالة المستحقة لدى الاطلاع تُقدَّم للوفاء خلال سنة من تاريخ إصدارها.","answer":true,"explanation":"المدة القانونية لتقديم الكمبيالة المستحقة لدى الاطلاع سنة واحدة من إصدارها.","topic":"الكمبيالة"},
+{"id":296,"text":"البنك الذي يصرف الشيك لغير الحامل الشرعي يتحمل المسؤولية تجاه الحامل الحقيقي.","answer":true,"explanation":"البنك ملزم بالتحقق من شرعية الحامل قبل الصرف وإلا تحمل مسؤولية صرف الشيك لغير مستحقه.","topic":"الشيك"},
+{"id":297,"text":"يجوز في السند الإذني أن يشترط المحرر تقديمه للقبول مسبقاً قبل المطالبة.","answer":false,"explanation":"لا وجود للقبول في السند الإذني لأن المحرر هو الملتزم الأصلي بالدفع مباشرة.","topic":"السند الإذني"},
+{"id":298,"text":"يُعدّ الصلح في الإفلاس اتفاقاً يُبرَم بين المفلس وجميع دائنيه بالإجماع.","answer":false,"explanation":"الصلح في الإفلاس يُبرَم بأغلبية الدائنين لا بالإجماع، ويسري على الجميع بمن فيهم المعارضون.","topic":"الإفلاس"},
+{"id":299,"text":"يحق لحامل الكمبيالة رفع الدعوى الصرفية ودعوى الدين الأصلي في آنٍ واحد.","answer":true,"explanation":"الدعويان مستقلتان وللحامل حق رفعهما معاً أو الاختيار بينهما.","topic":"الأوراق التجارية"},
+{"id":300,"text":"الكمبيالة تُعدّ الأداة الرئيسية للائتمان في المعاملات التجارية الدولية.","answer":true,"explanation":"الكمبيالة تلعب دوراً بارزاً في تمويل الصادرات والواردات وتسوية الديون الدولية.","topic":"الكمبيالة"}
 ];
 
-let state = {
-    allQuestions: rawData,
-    questions: [],
-    currentIndex: -1,
-    score: 0,
-    answered: false,
-    selectedTopic: 'all'
+// =================== STATE ===================
+const state = {
+  questions: [],
+  currentIndex: -1,
+  score: 0,
+  answered: false,
+  selectedTopic: 'all',
 };
 
+// =================== TOPIC NAMES ===================
+const TOPIC_NAMES = {
+  'all':'جميع المواضيع','الأوراق التجارية':'الأوراق التجارية','الكمبيالة':'الكمبيالة',
+  'السند الإذني':'السند الإذني','الشيك':'الشيك','الإفلاس':'الإفلاس','الأهلية':'الأهلية'
+};
+
+// =================== TOPIC SELECTION ===================
 function selectTopic(topic, btn) {
-    state.selectedTopic = topic;
-    document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    showToast("تم اختيار قسم: " + btn.textContent);
+  state.selectedTopic = topic;
+  document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const count = topic === 'all' ? ALL_QUESTIONS.length : ALL_QUESTIONS.filter(q => q.topic === topic).length;
+  document.getElementById('statTotal').textContent = count;
 }
 
+// =================== QUIZ FLOW ===================
 function startQuiz() {
-    if (state.selectedTopic === 'all') {
-        state.questions = [...state.allQuestions].sort(() => Math.random() - 0.5);
-    } else {
-        state.questions = state.allQuestions.filter(q => q.topic === state.selectedTopic).sort(() => Math.random() - 0.5);
-    }
-    
-    if(state.questions.length === 0) {
-        showToast("لا توجد أسئلة في هذا القسم حالياً");
-        return;
-    }
+  const filtered = state.selectedTopic === 'all' 
+    ? [...ALL_QUESTIONS]
+    : ALL_QUESTIONS.filter(q => q.topic === state.selectedTopic);
+  
+  // Shuffle
+  for (let i = filtered.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
+  }
+  
+  state.questions = filtered;
+  state.currentIndex = -1;
+  state.score = 0;
+  state.answered = false;
 
-    state.currentIndex = -1;
-    state.score = 0;
-    document.getElementById('btnStart').style.display = 'none';
-    document.getElementById('resultsCard').style.display = 'none';
-    document.getElementById('statTotal').textContent = state.questions.length;
-    nextQuestion();
+  document.getElementById('btnStart').style.display = 'none';
+  document.getElementById('resultsCard').classList.remove('show');
+  document.getElementById('btnSkip').style.display = 'flex';
+  document.getElementById('btnFinish').style.display = 'flex';
+  document.getElementById('errorCard').classList.remove('show');
+
+  nextQuestion();
 }
 
 function nextQuestion() {
-    state.currentIndex++;
-    state.answered = false;
-    
-    if (state.currentIndex >= state.questions.length) {
-        finishQuiz();
-        return;
-    }
+  state.currentIndex++;
+  state.answered = false;
 
-    const q = state.questions[state.currentIndex];
-    document.getElementById('questionCard').style.display = 'block';
-    document.getElementById('qTopic').textContent = q.topic;
-    document.getElementById('qText').textContent = q.text;
-    document.getElementById('explanation').style.display = 'none';
-    
-    // Reset buttons
-    const btns = document.querySelectorAll('.btn-answer');
-    btns.forEach(b => {
-        b.className = 'btn-answer';
-        b.disabled = false;
-    });
+  if (state.currentIndex >= state.questions.length) {
+    finishQuiz();
+    return;
+  }
 
-    document.getElementById('btnNext').style.display = 'none';
-    updateStats();
-    updateProgress();
+  const q = state.questions[state.currentIndex];
+  document.getElementById('questionCard').style.display = 'block';
+  document.getElementById('qNum').textContent = `سؤال ${state.currentIndex + 1} من ${state.questions.length}`;
+  document.getElementById('qTopic').textContent = q.topic;
+  document.getElementById('qText').textContent = q.text;
+  document.getElementById('explanation').className = 'explanation';
+  document.getElementById('explanation').innerHTML = '';
+
+  const btnT = document.getElementById('btnTrue');
+  const btnF = document.getElementById('btnFalse');
+  btnT.className = 'btn-answer'; btnF.className = 'btn-answer';
+  btnT.disabled = false; btnF.disabled = false;
+  btnT.innerHTML = '<span class="btn-icon">✓</span> صح';
+  btnF.innerHTML = '<span class="btn-icon">✗</span> خطأ';
+
+  document.getElementById('btnNext').style.display = 'none';
+  document.getElementById('btnNext').disabled = true;
+
+  updateStats();
+  updateProgress();
 }
 
-function checkAnswer(userAnswer) {
-    if (state.answered) return;
-    state.answered = true;
+function answer(userAnswer) {
+  if (state.answered) return;
+  state.answered = true;
 
-    const q = state.questions[state.currentIndex];
-    const isCorrect = userAnswer === q.answer;
-    if (isCorrect) state.score++;
+  const q = state.questions[state.currentIndex];
+  const correct = userAnswer === q.answer;
+  if (correct) state.score++;
 
-    const btnTrue = document.getElementById('btnTrue');
-    const btnFalse = document.getElementById('btnFalse');
+  const btnT = document.getElementById('btnTrue');
+  const btnF = document.getElementById('btnFalse');
+  btnT.disabled = true; btnF.disabled = true;
 
-    if (userAnswer === true) {
-        btnTrue.className = isCorrect ? 'btn-answer correct' : 'btn-answer wrong';
+  if (userAnswer === true) {
+    btnT.className = correct ? 'btn-answer correct' : 'btn-answer wrong';
+  } else {
+    btnF.className = correct ? 'btn-answer correct' : 'btn-answer wrong';
+  }
+
+  if (!correct) {
+    if (q.answer === true) {
+      btnT.className = 'btn-answer reveal-correct';
+      btnT.innerHTML = '<span class="btn-icon">✓</span> صح (الصحيح)';
     } else {
-        btnFalse.className = isCorrect ? 'btn-answer correct' : 'btn-answer wrong';
+      btnF.className = 'btn-answer reveal-correct';
+      btnF.innerHTML = '<span class="btn-icon">✗</span> خطأ (الصحيح)';
     }
+  }
 
-    // Reveal correct if user was wrong
-    if (!isCorrect) {
-        if (q.answer === true) btnTrue.className = 'btn-answer reveal-correct';
-        else btnFalse.className = 'btn-answer reveal-correct';
-    }
+  const exp = document.getElementById('explanation');
+  exp.className = 'explanation show';
+  exp.innerHTML = `<strong>${correct ? '✓ إجابة صحيحة' : '✗ إجابة خاطئة'} — </strong>${q.explanation}`;
 
-    const exp = document.getElementById('explanation');
-    exp.style.display = 'block';
-    exp.innerHTML = `<strong>${isCorrect ? 'إجابة صحيحة' : 'إجابة خاطئة'}</strong> - ${q.explanation}`;
-
-    document.getElementById('btnNext').style.display = 'inline-block';
-    updateStats();
+  updateStats();
+  document.getElementById('btnNext').style.display = 'flex';
+  document.getElementById('btnNext').disabled = false;
 }
 
+function skipQuestion() { nextQuestion(); }
+
+function finishQuiz() {
+  const total = state.currentIndex + (state.answered ? 1 : 0);
+  const pct = total > 0 ? Math.round((state.score / total) * 100) : 0;
+
+  document.getElementById('questionCard').style.display = 'none';
+  document.getElementById('btnNext').style.display = 'none';
+  document.getElementById('btnSkip').style.display = 'none';
+  document.getElementById('btnFinish').style.display = 'none';
+
+  document.getElementById('resultsScore').textContent = pct + '%';
+  document.getElementById('resCorrect').textContent = state.score;
+  document.getElementById('resWrong').textContent = total - state.score;
+  document.getElementById('resTotal').textContent = total;
+
+  let msg = pct >= 90 ? '🌟 ممتاز! أنت متمكن من مادة القانون التجاري'
+    : pct >= 75 ? '👍 جيد جداً! إنجاز رائع'
+    : pct >= 60 ? '📚 جيد، واصل المراجعة لتحسين نتيجتك'
+    : '💪 تحتاج لمزيد من المراجعة، لا تستسلم!';
+  document.getElementById('resultMsg').textContent = msg;
+
+  document.getElementById('resultsCard').classList.add('show');
+  document.getElementById('btnStart').style.display = 'flex';
+  document.getElementById('btnStart').disabled = false;
+  document.getElementById('btnStart').innerHTML = '<span>↺</span> اختبار جديد';
+}
+
+function restartQuiz() {
+  document.getElementById('resultsCard').classList.remove('show');
+  startQuiz();
+}
+
+function retryGenerate() { startQuiz(); }
+
+// =================== UI HELPERS ===================
 function updateStats() {
-    document.getElementById('statScore').textContent = state.score;
-    const totalAnswered = state.currentIndex + (state.answered ? 0 : 0);
-    const pct = state.currentIndex > 0 ? Math.round((state.score / (state.currentIndex + (state.answered?1:0))) * 100) : 0;
-    document.getElementById('statPct').textContent = pct + "%";
+  const total = state.questions.length;
+  const current = Math.max(0, state.currentIndex + 1);
+  const answered = state.currentIndex + (state.answered ? 1 : 0);
+  const pct = answered > 0 ? Math.round((state.score / answered) * 100) : 0;
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statCurrent').textContent = current;
+  document.getElementById('statScore').textContent = state.score;
+  document.getElementById('statPct').textContent = pct + '%';
 }
 
 function updateProgress() {
-    const prog = ((state.currentIndex + 1) / state.questions.length) * 100;
-    document.getElementById('progressFill').style.width = prog + "%";
-    document.getElementById('progressLeft').textContent = `سؤال ${state.currentIndex + 1} من ${state.questions.length}`;
+  const total = state.questions.length;
+  const done = state.currentIndex;
+  const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLeft').textContent = `${done} سؤال مكتمل`;
+  document.getElementById('progressRight').textContent = `${total} سؤال إجمالي`;
 }
 
-function finishQuiz() {
-    document.getElementById('questionCard').style.display = 'none';
-    document.getElementById('btnNext').style.display = 'none';
-    const res = document.getElementById('resultsCard');
-    res.style.display = 'block';
-    const finalPct = Math.round((state.score / state.questions.length) * 100);
-    document.getElementById('resultsScore').textContent = finalPct + "%";
+function showLoading(show) {
+  document.getElementById('loadingOverlay').classList.toggle('show', show);
 }
 
 function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 3000);
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
 }
-</script>
 
-</body>
-</html>
+// =================== KEYBOARD ===================
+document.addEventListener('keydown', (e) => {
+  if (document.getElementById('questionCard').style.display === 'none') return;
+  if (e.key === 's' || e.key === 'S' || e.key === 'ArrowRight') { if (!state.answered) answer(true); }
+  else if (e.key === 'x' || e.key === 'X' || e.key === 'ArrowLeft') { if (!state.answered) answer(false); }
+  else if (e.key === 'Enter' || e.key === 'ArrowDown') { if (state.answered) nextQuestion(); }
+});
+
+// Init count
+document.getElementById('statTotal').textContent = ALL_QUESTIONS.length;
+document.getElementById('progressRight').textContent = ALL_QUESTIONS.length + ' سؤال إجمالي';
+</script>
+</body></html>
